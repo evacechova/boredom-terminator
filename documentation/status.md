@@ -1,6 +1,6 @@
 # Stav a handoff
 
-> Aktualizováno 7. 12. 2026. Aktuální větev: `feat/database-api`; základ `85ce0de`.
+> Aktualizováno 7. 12. 2026. Aktuální větev: `feat/database-api`; základ `c34e006`.
 
 ## Co je hotové
 
@@ -8,10 +8,12 @@
 - Úklid dokumentace, testů a UI je sloučený přes PR #7 (`26ab572`). Dokumentace, PR šablona a mentoringová pravidla jsou sjednocené. UI je anglicky; formát data `en-GB` zachovává `Europe/Prague`.
 - REST API, databázové připojení a formulář zatím nejsou implementované. Nový rozsah určuje [MVP](mvp.md), pořadí [roadmapa](roadmap.md).
 - Neon CLI je nainstalované a přihlášené. Projektové skills `neon` a `neon-postgres` jsou aktuální; Codex rozpoznává Neon MCP s OAuth. Přihlášení MCP se dokončí při prvním použití.
+- Databázový klient je nainstalovaný a jeho import byl ověřený. Skutečné spojení s databází zatím ověřené není.
 
 ## Mentoringový kontext
 
 - ORM, REST a rozdíl oproti Server Actions byly vysvětlené v chatu; v projektu je zatím prakticky nepoužíváme. U prvního GET začít konkrétním tokem požadavek → serverová obsluha → databáze → odpověď, bez předpokladu samostatného zvládnutí po jednom vysvětlení.
+- Instalace nástrojů a závislostí provádí asistent.
 
 ## Ověření a známá omezení
 
@@ -23,6 +25,6 @@
 
 ## Otevřené a další krok
 
-1. Přidat databázový klient a ověřit první SQL dotaz proti `development` podle [plánu Fáze 4](04-database-api.md). Lokální aplikace bude používat `DATABASE_URL_POOLED`, migrace přímé `DATABASE_URL`; hodnoty zůstávají v ignorovaném `.env.local`.
+1. Připravit serverové připojení a ověřit první SQL dotaz proti `development` podle [plánu Fáze 4](04-database-api.md). Lokální aplikace bude používat `DATABASE_URL_POOLED`, migrace přímé `DATABASE_URL`; hodnoty zůstávají v ignorovaném `.env.local`.
 
 Pro čistý worktree platí [generování Next.js typů](../README.md#checks); mapový podklad má vlastní [provozní poznámku](../README.md#map-configuration). Předání navigace do mobilní Google Maps aplikace zůstává ručně neověřené.

@@ -1,6 +1,6 @@
 # Bonusová Fáze 10 – Review a další vývoj
 
-**Větev:** `10-post-mvp-planning`. **Závisí na:** veřejně ověřeném MVP z Fáze 9.
+**Závisí na:** veřejně ověřeném MVP z Fáze 9.
 
 **Výsledek:** Stručné review a vybrané další úkoly. Tato fáze neimplementuje nové funkce a není podmínkou dokončení MVP.
 

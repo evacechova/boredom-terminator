@@ -1,6 +1,6 @@
 # Fáze 7 – Poloha a vytvoření přes REST
 
-**Větev:** `07-location-persistence`. **Závisí na:** GET a databázi z Fáze 4, GPS z Fáze 5 a formuláři z Fáze 6.
+**Závisí na:** GET a databázi z Fáze 4, GPS z Fáze 5 a formuláři z Fáze 6.
 
 **Výsledek:** Návštěvník vybere polohu, odešle POST a uvidí uloženou událost na mapě i v jiném prohlížeči.
 

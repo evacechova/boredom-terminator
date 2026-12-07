@@ -1,6 +1,6 @@
 # Fáze 5 – Discovery filtry, detail a GPS
 
-**Větev:** `05-map-panel-gps`. **Závisí na:** databázovém GET z Fáze 4.
+**Závisí na:** databázovém GET z Fáze 4.
 
 **Výsledek:** Události z API lze filtrovat; detail má úplný obsah a GPS vycentruje mapu. Pro fallback existuje přístupný textový seznam.
 

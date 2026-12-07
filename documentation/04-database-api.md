@@ -1,6 +1,6 @@
 # Fáze 4 – Databáze a první REST endpoint
 
-**Větev:** `04-database-api`. **Závisí na:** uzavřeném úklidu na `main`, Fázích 2B a 3.
+**Závisí na:** uzavřeném úklidu na `main`, Fázích 2B a 3.
 
 **Výsledek:** Mapa přes vlastní `GET /api/events` načítá uložené události z PostgreSQL na Neonu a oddělené dynamické ukázky. Zápis přijde s formulářem ve Fázi 7.
 

@@ -17,7 +17,8 @@ Asistent je seniorní mentor. Studentka vlastní implementaci a píše produkčn
 ## Pull requesty
 
 - Název i celý popis PR piš vždy anglicky. Strukturu popisu určuje `documentation/pr-template.md`.
-- Názvy PR a návrhy commit messages mají jednotný formát `type: short English description`, s typem `feat`, `fix`, `docs`, `test`, `chore` nebo `refactor` podle změny. Číslo fáze patří do větve a roadmapy, nikoli místo typu v názvu.
+- Názvy PR a návrhy commit messages mají jednotný formát `type: short English description`, s typem `feat`, `fix`, `docs`, `test`, `chore` nebo `refactor` podle změny.
+- Při zahájení úkolu pojmenuj novou větev podle jeho obsahu ve formátu `type/short-english-description`, bez čísla fáze.
 - PR vždy vytvářej jako draft. Na Ready for review jej nepřepínej bez výslovné žádosti studentky.
 - Před vytvořením pull requestu pošli do chatu navržený název, celý popis a zdrojovou i cílovou větev.
 - Počkej na výslovné schválení obsahu studentkou. Teprve potom pull request vytvoř.
@@ -74,7 +75,7 @@ Při zahájení práce, po přepnutí kontextu nebo worktree a před každou sad
 
 Implementace a dokumentace konkrétní fáze patří do její větve. Společné změny pravidel a plánů, ze kterých mají vycházet další větve, připravuj na `main`, pokud studentka neurčí jiný postup. Samotná skutečnost, že jde o dokumentaci, neurčuje správnou větev.
 
-Každá rozpracovaná fáze má vlastní plán v `documentation/` a vlastní větev `NN-name`. Dokončené fáze shrnuje `documentation/roadmap.md`. Nový kontext začíná přečtením:
+Každá rozpracovaná fáze má vlastní plán `documentation/NN-name.md` a vlastní větev. Dokončené fáze shrnuje `documentation/roadmap.md`. Nový kontext začíná přečtením:
 
 1. této instrukce,
 2. schválené specifikace,
@@ -101,13 +102,13 @@ Každý chat upravuje pouze svůj worktree a svou část handoffu. Změny mezi v
 
 ## Dokumentační autorita
 
-| Soubor                         | Co sem zapisovat                                                                                                                                                      |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `documentation/mvp.md`         | Schválené chování produktu, rozsah a akceptační podmínky; změnu produktu zapracovat přímo sem.                                                                        |
-| `documentation/roadmap.md`     | Pořadí fází a větví, stručné výsledky dokončených fází a jejich nezjevná rozhodnutí. Po uzavření fáze sem shrnout potřebné poznatky a její samostatný plán odstranit. |
-| `documentation/NN-name.md`     | Plán rozpracované nebo schválené budoucí fáze: cíl, implementační kroky, rozhodnutí a ověření.                                                                        |
-| `documentation/status.md`      | Jediný aktuální handoff: rozpracovaná práce, výsledky kontrol, otevřené problémy, nejbližší krok a aktuální potřeby studentky v sekci Mentoringový kontext.           |
-| `README.md`                    | Spuštění, konfigurace, ověřovací příkazy, veřejná URL a trvalé provozní poznatky.                                                                                     |
-| `AGENTS.md`                    | Pravidla spolupráce a práce s repozitářem, nikoli stav implementace nebo produktové nápady.                                                                           |
-| `documentation/pr-template.md` | Dohodnutá struktura návrhů pull requestů.                                                                                                                             |
-| `documentation/10-bonus.md`    | Neschválené nápady mimo MVP a postup jejich pozdějšího výběru; konkrétní úkoly až po dohodě.                                                                          |
+| Soubor                         | Co sem zapisovat                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `documentation/mvp.md`         | Schválené chování produktu, rozsah a akceptační podmínky; změnu produktu zapracovat přímo sem.                                                                |
+| `documentation/roadmap.md`     | Pořadí fází, stručné výsledky dokončených fází a jejich nezjevná rozhodnutí. Po uzavření fáze sem shrnout potřebné poznatky a její samostatný plán odstranit. |
+| `documentation/NN-name.md`     | Plán rozpracované nebo schválené budoucí fáze: cíl, implementační kroky, rozhodnutí a ověření.                                                                |
+| `documentation/status.md`      | Jediný aktuální handoff: rozpracovaná práce, výsledky kontrol, otevřené problémy, nejbližší krok a aktuální potřeby studentky v sekci Mentoringový kontext.   |
+| `README.md`                    | Spuštění, konfigurace, ověřovací příkazy, veřejná URL a trvalé provozní poznatky.                                                                             |
+| `AGENTS.md`                    | Pravidla spolupráce a práce s repozitářem, nikoli stav implementace nebo produktové nápady.                                                                   |
+| `documentation/pr-template.md` | Dohodnutá struktura návrhů pull requestů.                                                                                                                     |
+| `documentation/10-bonus.md`    | Neschválené nápady mimo MVP a postup jejich pozdějšího výběru; konkrétní úkoly až po dohodě.                                                                  |

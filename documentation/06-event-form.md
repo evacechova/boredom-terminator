@@ -1,6 +1,6 @@
 # Fáze 6 – Formulář a validace
 
-**Větev:** `06-event-form`. **Závisí na:** discovery UI z Fáze 5 a časové doméně.
+**Závisí na:** discovery UI z Fáze 5 a časové doméně.
 
 **Výsledek:** `/events/new` má formulář se všemi poli a klientskou validací. V této fázi ještě nevytváří databázový záznam.
 

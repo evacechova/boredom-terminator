@@ -1,30 +1,27 @@
 # Stav a handoff
 
-> Aktualizováno 7. 12. 2026. Aktuální větev: `feat/database-api`; základ `c34e006`.
+> Aktualizováno 11. 12. 2026. Aktuální větev: `feat/database-api`.
 
 ## Co je hotové
 
-- Fáze 1–3 jsou sloučené, včetně PR #6 (2B) a #5 (3). Mapa má detail, navigaci a relativní seedy; časová doména je hotová, filtry nejsou napojené do UI.
-- Úklid dokumentace, testů a UI je sloučený přes PR #7 (`26ab572`). Dokumentace, PR šablona a mentoringová pravidla jsou sjednocené. UI je anglicky; formát data `en-GB` zachovává `Europe/Prague`.
-- REST API, databázové připojení a formulář zatím nejsou implementované. Nový rozsah určuje [MVP](mvp.md), pořadí [roadmapa](roadmap.md).
-- Neon CLI je nainstalované a přihlášené. Projektové skills `neon` a `neon-postgres` jsou aktuální; Codex rozpoznává Neon MCP s OAuth. Přihlášení MCP se dokončí při prvním použití.
-- Databázový klient je nainstalovaný a jeho import byl ověřený. Skutečné spojení s databází zatím ověřené není.
+- Dokončené fáze shrnuje [roadmapa](roadmap.md). Fáze 4 má připojení v `src/data/db.ts` a první [migraci](../migrations/1797004800000_create-events.sql). Čtení událostí a REST API zatím chybí.
+- Studentka spustila migraci na `development`. Čtecí kontrola potvrdila tabulky `events`, `pgmigrations`, zaznamenanou migraci a prázdný seznam událostí.
 
 ## Mentoringový kontext
 
-- ORM, REST a rozdíl oproti Server Actions byly vysvětlené v chatu; v projektu je zatím prakticky nepoužíváme. U prvního GET začít konkrétním tokem požadavek → serverová obsluha → databáze → odpověď, bez předpokladu samostatného zvládnutí po jednom vysvětlení.
+- U nové látky nejdřív ukázat malý úplný příklad s rozborem, potom zadat podobný úkol. U SQL vysvětlit syntaxi i místo spuštění dotazu. Studentka po příkladu sestavila v chatu `CREATE TABLE` pro `id` a `title`; úplnou migraci doplnil na její žádost asistent.
+- `createdAt`, `double precision` a evidence migrací byly nové. Při dalším použití navázat konkrétním příkladem v [migraci](../migrations/1797004800000_create-events.sql), u časů připomenout rozdíl mezi vytvořením záznamu a začátkem akce.
+- REST byl zatím vysvětlený v chatu. U prvního GET projít tok požadavku přes serverovou obsluhu a databázi k odpovědi.
 - Instalace nástrojů a závislostí provádí asistent.
 
 ## Ověření a známá omezení
 
-- Společný úklid dokumentace je dokončený na `main`. Implementace Fáze 4 zatím nezačala.
-- V organizaci `evacechova` byl ověřen projekt `shy-mountain-58215782` v regionu `aws-eu-central-1` s větvemi `production` a `development`; vývojová větev nemá expiraci. Studentka potvrdila nastavení obou lokálních URL pro `development`. SQL spojení aplikace a přiřazení k Vercel prostředím zatím nejsou ověřené. Volba klienta a migrací je v plánu Fáze 4.
-- Cílená aktualizace `cross-spawn` na `7.1.2` a `ws` na `8.23.1` odstranila závažný a kritický nález. `npm audit` ze 7. 12. hlásí 24 středně závažných nálezů ve vývojových závislostech; `npm audit --omit=dev` je čistý.
-- Po aktualizaci 7. 12. prošlo 43 testů v 8 sadách, lint, formátování změněných souborů a `git diff --check`. Poslední typecheck a produkční Turbopack build mimo sandbox prošly 26. 11.; tehdy prošly i testy při `TZ=America/Los_Angeles` a nezávislé review bez nálezů. Typecheck a build se 7. 12. neopakovaly.
-- Při posledním ručním ověření fungoval lokální produkční build v desktopovém i mobilním prohlížeči: anglický detail, navigační odkaz, Enter, Escape, zavření tlačítkem a návrat fokusu. Dlaždice CARTO vracely 403; studentka potvrdila, že podklad nyní očekávaně nefunguje, proto se neřeší. Aktuální stav nasazení na Vercelu nebyl 7. 12. ověřován.
+- Neon projekt `shy-mountain-58215782` v organizaci `evacechova`, region `aws-eu-central-1`, má větve `production` a `development`. Vývojová větev nemá expiraci. Lokální spojení je ověřené; přiřazení databází k prostředím Vercelu zatím ne.
+- Na oddělené větvi `migration-check-20261211` prošlo opakované spuštění migrace a dočasné SQL kontroly výchozích metadat, UTC převodu, historie a datových omezení. Testovací zápisy byly vrácené transakcí. Větev expiruje 12. 12. ve 23:59 UTC.
+- Dne 11. 12. prošlo 43 testů v 8 sadách, typecheck, lint, formátování změněných souborů a `git diff --check`. Produkční build a testy při `TZ=America/Los_Angeles` naposledy prošly 26. 11.; build se pro migraci neopakoval.
+- `npm audit` ze 7. 12. hlásí 24 středně závažných nálezů ve vývojových závislostech; `npm audit --omit=dev` je čistý.
+- Při poslední ruční kontrole prošel detail a ovládání fokusu. Dlaždice CARTO vracely 403; studentka výpadek potvrdila a zatím se neřeší. Předání navigace do mobilní Google Maps aplikace zůstává neověřené.
 
 ## Otevřené a další krok
 
-1. Připravit serverové připojení a ověřit první SQL dotaz proti `development` podle [plánu Fáze 4](04-database-api.md). Lokální aplikace bude používat `DATABASE_URL_POOLED`, migrace přímé `DATABASE_URL`; hodnoty zůstávají v ignorovaném `.env.local`.
-
-Pro čistý worktree platí [generování Next.js typů](../README.md#checks); mapový podklad má vlastní [provozní poznámku](../README.md#map-configuration). Předání navigace do mobilní Google Maps aplikace zůstává ručně neověřené.
+Studentka vytvoří `src/data/events.ts` a importuje `sql` ze sousedního `db.ts`. Potom po příkladu použití `await sql` připraví `listEvents()` podle [plánu Fáze 4](04-database-api.md).

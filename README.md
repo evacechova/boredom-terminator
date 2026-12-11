@@ -13,6 +13,18 @@ npm ci
 npm run dev
 ```
 
+### Database
+
+In ignored `.env.local`, set `DATABASE_URL` to the direct development connection with `sslmode=verify-full`. Set `DATABASE_URL_POOLED` to the pooled connection for the same database. Migrations use the direct URL. Application queries use the pooled URL.
+
+With Node.js 22.12 or newer, apply pending migrations:
+
+```sh
+npm run db:migrate
+```
+
+`node-pg-migrate` applies SQL files from `migrations/` in order and records completed files in `pgmigrations`. Add a new file for each schema change instead of editing an applied migration. An existing `DATABASE_URL` in the shell takes precedence over `.env.local`.
+
 ### Map configuration
 
 Set `NEXT_PUBLIC_CARTO_API_KEY` in ignored `.env.local`; on Vercel, configure it for the relevant environment. Restart the dev server or redeploy after changing it.

@@ -13,7 +13,7 @@ CREATE TABLE events (
       'store_event'
     )
   ),
-  city text NOT NULL DEFAULT 'Praha' CHECK (city = 'Praha'),
+  city text NOT NULL DEFAULT 'Praha',
   latitude double precision NOT NULL CHECK (latitude BETWEEN -90 AND 90),
   longitude double precision NOT NULL CHECK (longitude BETWEEN -180 AND 180),
   starts_at timestamptz NOT NULL CHECK (isfinite(starts_at)),

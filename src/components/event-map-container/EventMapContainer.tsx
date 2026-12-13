@@ -2,15 +2,24 @@
 
 import dynamic from "next/dynamic";
 import type { MapEvent } from "@/core/events/types";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { EventPanel } from "./event-panel/EventPanel";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 type SelectedEventId = string | null;
-type EventMapContainerProps = {
+type EventsResponse = {
   events: MapEvent[];
+  demoEvents: MapEvent[];
 };
+
+async function fetchEvents(): Promise<EventsResponse> {
+  const response = await fetch("/api/events");
+  if (!response.ok) {
+    throw new Error("Events couldn't load.");
+  }
+  return response.json();
+}
 
 const LeafletMap = dynamic(
   () => import("./leaflet-map/LeafletMap").then((module) => module.LeafletMap),
@@ -30,9 +39,37 @@ const LeafletMap = dynamic(
   },
 );
 
-export const EventMapContainer = ({ events }: EventMapContainerProps) => {
+export const EventMapContainer = () => {
+  const [eventsResponse, setEventsResponse] = useState<EventsResponse | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const [selectedEventId, setSelectedEventId] = useState<SelectedEventId>(null);
   const lastFocusedMarkerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadEvents() {
+      try {
+        const response = await fetchEvents();
+        if (!ignore) {
+          setEventsResponse(response);
+        }
+      } catch {
+        if (!ignore) {
+          setLoadError("Events couldn't load.");
+        }
+      }
+    }
+
+    loadEvents();
+
+    return () => {
+      ignore = true;
+    };
+  }, [retryCount]);
+
+  const events = eventsResponse ? [...eventsResponse.events, ...eventsResponse.demoEvents] : [];
   const selectedEvent = events.find((event) => event.id === selectedEventId);
   const handleEventSelect = (eventId: string, markerElement: HTMLElement | null) => {
     lastFocusedMarkerRef.current = markerElement;
@@ -53,8 +90,34 @@ export const EventMapContainer = ({ events }: EventMapContainerProps) => {
     setSelectedEventId(null);
   };
 
+  const handleRetry = () => {
+    setLoadError(null);
+    setRetryCount((count) => count + 1);
+  };
+
+  const isLoading = eventsResponse === null && loadError === null;
+
   return (
     <>
+      {isLoading && (
+        <p
+          role="status"
+          className="absolute top-4 right-4 left-16 z-[1000] rounded-box bg-base-100 p-3 shadow-sm sm:left-auto"
+        >
+          Loading events...
+        </p>
+      )}
+      {loadError && (
+        <div
+          role="alert"
+          className="absolute top-4 right-4 left-16 z-[1000] rounded-box bg-base-100 p-3 shadow-sm sm:left-auto"
+        >
+          <p>{loadError}</p>
+          <button type="button" className="btn btn-sm mt-2" onClick={handleRetry}>
+            Try again
+          </button>
+        </div>
+      )}
       <LeafletMap
         events={events}
         selectedEventId={selectedEventId}

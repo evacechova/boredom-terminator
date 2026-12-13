@@ -21,8 +21,7 @@
 
 - Neon projekt `shy-mountain-58215782` v organizaci `evacechova`, region `aws-eu-central-1`, má větve `production` a `development`. Vývojová větev nemá expiraci. Lokální spojení je ověřené; přiřazení databází k prostředím Vercelu zatím ne.
 - Na oddělené větvi `migration-check-20261211` prošel reset a opakované spuštění upravené migrace. Skutečné `listEvents()` přes Neon klienta načetlo Prahu i Brno, souřadnice, historické časy v UTC ISO a volitelné hodnoty. Testovací záznamy byly odstraněné. Expirace větve byla nastavená na 12. 12. ve 23:59 UTC.
-- Dne 12. 12. prošlo 43 testů v 8 sadách, typecheck, cílený lint, formátování změněných souborů a `git diff --check`. Produkční build a testy při `TZ=America/Los_Angeles` naposledy prošly 26. 11.; build se v tomto kroku neopakoval.
-- Dne 13. 12. skutečný lokální GET vrátil `200`, `application/json`, prázdné `events` a tři `demoEvents` s časy začátku v UTC ISO. Prošel typecheck, cílený lint, formátování handleru a `git diff --check`. Dočasný vývojový server byl po kontrole zastavený.
+- Dne 13. 12. skutečné načítání v prohlížeči přes lokální GET a Neon vrátilo `200`, prázdné `events` a tři `demoEvents`. Mapa zobrazila tři markery a otevření detailu fungovalo. Časy začátku v UTC ISO ověřil také přímý GET. Dočasný server byl zastavený; načtení neprázdné databáze přes celý tento tok zatím ověřené není.
 - Izolované ověření handleru se simulovaným čtením potvrdilo úspěch `200`, chybu `500` a vynechání interní zprávy chyby. Po doplnění `catch` prošel cílený lint; skutečný výpadek databáze se nevyvolával.
 - Po doplnění retry a úklidu prošlo všech 44 testů v 8 sadách, typecheck, celkový lint, formátování změněných souborů a produkční build. Stránka se generuje staticky, GET zůstává dynamický. Kontejner má čtyři testy ovládání detailu a fokusu s daty z obou seznamů API a jeden test toku loading → HTTP chyba → ruční retry → úspěšně otevřený detail. Samostatné kontroly loading a chyby byly sloučené do tohoto toku. Izolované ověření efektu potvrdilo ignorování odpovědi i chyby po úklidu.
 - Playwright při šířce 390 a 1280 px se simulovanou čekající odpovědí a HTTP chybou potvrdil, že obě hlášky jsou nad mapou, uvnitř její plochy a mimo zoom. Přidání události zůstalo dostupné. Dočasný server byl zastavený; toto ověření nepřistupovalo k databázi.
@@ -32,4 +31,4 @@
 
 ## Otevřené a další krok
 
-Načítání mapy přes API včetně retry je dokončené a ověřené. Nejbližší krok je filtrování existujícími helpery, prázdný stav a označení ukázek. Do konce [Fáze 4](04-database-api.md) dále zbývají integrační ověření GET s uloženou historií, přiřazení databází k prostředím Vercelu, kontrola ve dvou prohlížečích a doplnění README. Potom závěrečné kontroly, uzavírací commit a schválený draft PR.
+Načítání mapy přes API včetně retry je dokončené a ověřené; `feat/database-api` je samostatný celek pro PR do `main`. Nejbližší krok je návrh názvu a popisu PR ke schválení studentkou. Zbytek Fáze 4 pokračuje po sloučení na nové větvi `feat/database-api-completion` podle [rozdělení v plánu](04-database-api.md#rozdělení-dodání). Nová větev zatím nevznikla a Fáze 4 není uzavřená.

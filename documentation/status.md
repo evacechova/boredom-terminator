@@ -1,26 +1,31 @@
 # Stav a handoff
 
-> Aktualizováno 7. 12. 2026. Aktuální větev: `main`; základ `26ab572`.
+> Aktualizováno 13. 12. 2026. Aktuální větev: `feat/database-api`.
 
 ## Co je hotové
 
-- Fáze 1–3 jsou sloučené, včetně PR #6 (2B) a #5 (3). Mapa má detail, navigaci a relativní seedy; časová doména je hotová, filtry nejsou napojené do UI.
-- Úklid dokumentace, testů a UI je sloučený přes PR #7 (`26ab572`). Dokumentace, PR šablona a mentoringová pravidla jsou sjednocené. UI je anglicky; formát data `en-GB` zachovává `Europe/Prague`.
-- REST API, databázové připojení a formulář zatím nejsou implementované. Nový rozsah určuje [MVP](mvp.md), pořadí [roadmapa](roadmap.md).
+- Fáze 4 má připojení Neonu, [migraci](../migrations/1797004800000_create-events.sql), [listEvents](../src/data/events.ts) a [GET](../src/app/api/events/route.ts) s uloženými událostmi, dynamickými ukázkami a řízenou chybou `500`.
+- [EventMapContainer](../src/components/event-map-container/EventMapContainer.tsx) načítá API, spojuje oba seznamy a zobrazuje loading, chybu a ruční retry. Zachovává detail a ovládání fokusu. Ukázky vznikají při GET, stránka už nepotřebuje `force-dynamic`.
+- Upravená první migrace byla po dohodě 12. 12. znovu aplikovaná na prázdném `development`. Druhá migrace nevznikla.
 
 ## Mentoringový kontext
 
-- ORM, REST a rozdíl oproti Server Actions byly vysvětlené v chatu; v projektu je zatím prakticky nepoužíváme. U prvního GET začít konkrétním tokem požadavek → serverová obsluha → databáze → odpověď, bez předpokladu samostatného zvládnutí po jednom vysvětlení.
+- U nové látky nejdřív ukázat malý úplný příklad s rozborem, potom zadat podobný úkol. U SQL vysvětlit syntaxi i místo spuštění dotazu. Studentka po příkladu sestavila v chatu `CREATE TABLE` pro `id` a `title`; úplnou migraci doplnil na její žádost asistent.
+- `createdAt`, `double precision` a evidence migrací byly nové. Při dalším použití navázat konkrétním příkladem v [migraci](../migrations/1797004800000_create-events.sql), u časů připomenout rozdíl mezi vytvořením záznamu a začátkem akce.
+- U `.map()` potřebovala příklad návratu objektu přes `({ ... })` a čtení jeho vlastností. V [listEvents](../src/data/events.ts) nejdřív sama sestavila `id` a `title`; úplný převod na její žádost doplnil asistent. Při dalším mapování navázat tímto příkladem.
+- Route Handler, konvence názvu `GET` a rozdíl mezi daty a HTTP odpovědí byly nové. Navazovat konkrétním tokem požadavku přes [GET](../src/app/api/events/route.ts) a `listEvents()` k odpovědi. U objektů potřebuje vysvětlit název vlastnosti, hodnotu z proměnné a zkrácený zápis `{ events }`.
+- U klientského načítání potřebovala rozlišit serverový GET, klientský `fetch` a uložení do React stavu i vysvětlit vnitřní async funkci a úklid pomocí `ignore`. Navázat na [EventMapContainer](../src/components/event-map-container/EventMapContainer.tsx), kde efekt na její žádost doplnil asistent. Preferuje práci přímo v kódu před cvičením v konzoli.
+- Instalace nástrojů a závislostí provádí asistent.
 
 ## Ověření a známá omezení
 
-- Dne 7. 12. ověřena větev `main` na commitu PR #7; pracovní strom byl před aktualizací statusu čistý. Fáze 4 zatím není zahájená.
-- Poslední zaznamenané kontroly z 26. 11.: prošlo 43 testů v 8 sadách při `TZ=America/Los_Angeles`, lint, typecheck, formátování a produkční Turbopack build mimo sandbox. Nezávislé review bez nálezů. `npm audit --omit=dev` měl 0 nálezů; celkový audit měl 24 středně závažných nálezů ve vývojových závislostech. Tyto kontroly se 7. 12. neopakovaly.
-- Při posledním ručním ověření fungoval lokální produkční build v desktopovém i mobilním prohlížeči: anglický detail, navigační odkaz, Enter, Escape, zavření tlačítkem a návrat fokusu. Dlaždice CARTO vracely 403; studentka potvrdila, že podklad nyní očekávaně nefunguje, proto se neřeší. Aktuální stav nasazení na Vercelu nebyl 7. 12. ověřován.
+- Neon projekt `shy-mountain-58215782`, organizace `evacechova`, region `aws-eu-central-1`, má větve `production`, `development` a `preview`. Vývojová ani preview větev nemá expiraci. Preview vzniklo z `development` a má aplikovanou první migraci.
+- Vercel má citlivou proměnnou `DATABASE_URL_POOLED` pouze pro Preview, s pooled připojením Neon větve `preview` a `sslmode=verify-full`. [Deployment commitu `838f926`](https://boredom-terminator-pnukpxq2h-evacechova.vercel.app) je READY; skutečný GET vrátil `200`, prázdné `events` a tři `demoEvents`. Před sloučením doplnit připojení a ověřit schéma pro Production podle [README](../README.md#database).
+- Migrace a skutečné `listEvents()` byly ověřené na oddělené testovací větvi včetně historie, UTC časů, souřadnic a volitelných hodnot. Lokální prohlížeč přes skutečný GET zobrazil tři ukázky a detail. Celý tok s neprázdnou databází zatím ověřený není.
+- Prošlo 44 testů v 8 sadách, lint, typecheck a formátování změněných souborů. Build prošel i ve Vercelu. Izolované kontroly potvrdily řízenou chybu GET bez interních detailů a ignorování odpovědi i chyby po úklidu efektu.
+- Playwright při šířce 390 a 1280 px se simulovaným API ověřil loading, chybu a ruční retry až po otevření detailu. Hlášky zůstávají uvnitř mapy a mimo zoom, přidání události je dostupné. Kontrola komentářů a potlačení kontrol nemá nálezy.
+- Dlaždice CARTO při poslední kontrole vracely 403; studentka výpadek potvrdila a zatím se neřeší. Předání navigace do mobilní Google Maps aplikace zůstává neověřené.
 
 ## Otevřené a další krok
 
-1. Před Fází 4 prověřit zbývající nálezy vývojových závislostí a zvolit cílené opravy.
-2. Zahájit [Fázi 4](04-database-api.md) na `04-database-api`: nejprve vysvětlit PostgreSQL a vybrat databázový klient/ORM. Neon účet, region a přiřazení databází k Vercel prostředím ještě nebyly kontrolované ani nastavované. Fáze zavede čtení přes GET; zápis přijde ve Fázi 7.
-
-Pro čistý worktree platí [generování Next.js typů](../README.md#checks); mapový podklad má vlastní [provozní poznámku](../README.md#map-configuration). Předání navigace do mobilní Google Maps aplikace zůstává ručně neověřené.
+`feat/database-api` je připravená na samostatný draft PR do `main`; návrh čeká na schválení studentkou. Před sloučením zbývá produkční konfigurace a kontrola mapy a detailu na Preview. Další implementace pokračuje až po sloučení podle [rozdělení Fáze 4](04-database-api.md#rozdělení-dodání). Fáze 4 není uzavřená.

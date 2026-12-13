@@ -13,7 +13,7 @@ export type MapEvent = {
   title: string;
   category: EventCategory;
   location: {
-    city: "Praha";
+    city: string;
     latitude: number;
     longitude: number;
   };

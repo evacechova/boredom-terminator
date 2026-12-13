@@ -1,6 +1,6 @@
 # Fáze 9 – Ověření veřejného MVP
 
-**Větev:** `09-e2e-deployment`. **Závisí na:** dokončených Fázích 4–8.
+**Závisí na:** dokončených Fázích 4–8.
 
 **Výsledek:** Desktopový a mobilní průchod prokáže REST, databázové uložení a použitelnost veřejného MVP.
 

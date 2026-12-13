@@ -29,7 +29,7 @@ Serverová část zůstává ve stejné Next.js aplikaci na Vercelu. Studentka n
 
 ## Událost a čas
 
-Jediný aplikační model je [MapEvent](../src/core/events/types.ts). Má jednu z osmi existujících kategorií, souřadnice, `city: "Praha"`, začátek, volitelný konec, místo, popis a zdroj. ID a `createdAt` nové události přiděluje server.
+Jediný aplikační model je [MapEvent](../src/core/events/types.ts). Má jednu z osmi existujících kategorií, souřadnice, `city: string`, začátek, volitelný konec, místo, popis a zdroj. MVP používá Prahu, ale typ ani databáze neomezují město na tuto hodnotu. ID a `createdAt` nové události přiděluje server.
 
 - Vstup a zobrazení používají `Europe/Prague`; API předává časy jako UTC ISO, databáze uchovává časové okamžiky.
 - Chybějící konec znamená dvě skutečně uplynulé hodiny od začátku, včetně přechodu DST. Používá se existující `getDefaultEventEnd`.

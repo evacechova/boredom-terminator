@@ -29,15 +29,15 @@ Aktuální výsledky kontrol a neověřené body patří do statusu. Spuštění
 
 ## Nové MVP: REST a PostgreSQL
 
-| Fáze     | Větev                         | Výsledek                                                        | Plán                                |
-| -------- | ----------------------------- | --------------------------------------------------------------- | ----------------------------------- |
-| 4        | `04-database-api`             | Neon, migrace, GET s uloženými událostmi a dynamickými ukázkami | [4](04-database-api.md)             |
-| 5        | `05-map-panel-gps`            | Filtry, URL, úplný detail, GPS a textový seznam                 | [5](05-map-panel-gps.md)            |
-| 6        | `06-event-form`               | Formulář a validace                                             | [6](06-event-form.md)               |
-| 7        | `07-location-persistence`     | Výběr polohy, vlastní POST a návrat na mapu                     | [7](07-location-persistence.md)     |
-| 8        | `08-resilience-accessibility` | API/mapové chyby a přístupnost                                  | [8](08-resilience-accessibility.md) |
-| 9        | `09-e2e-deployment`           | E2E a veřejné ověření MVP                                       | [9](09-e2e-deployment.md)           |
-| Bonus 10 | `10-post-mvp-planning`        | Review a výběr dalšího vývoje                                   | [10](10-bonus.md)                   |
+| Fáze     | Výsledek                                                        | Plán                                |
+| -------- | --------------------------------------------------------------- | ----------------------------------- |
+| 4        | Neon, migrace, GET s uloženými událostmi a dynamickými ukázkami | [4](04-database-api.md)             |
+| 5        | Filtry, URL, úplný detail, GPS a textový seznam                 | [5](05-map-panel-gps.md)            |
+| 6        | Formulář a validace                                             | [6](06-event-form.md)               |
+| 7        | Výběr polohy, vlastní POST a návrat na mapu                     | [7](07-location-persistence.md)     |
+| 8        | API/mapové chyby a přístupnost                                  | [8](08-resilience-accessibility.md) |
+| 9        | E2E a veřejné ověření MVP                                       | [9](09-e2e-deployment.md)           |
+| Bonus 10 | Review a výběr dalšího vývoje                                   | [10](10-bonus.md)                   |
 
 Fáze 4–9 postupují sekvenčně. Fáze 9 uzavírá MVP; bonus je volitelný a jeho kandidáti nejsou schválenými funkcemi. Znovu se používají hotová mapa, doména a UI; závislosti se přidávají až při použití.
 

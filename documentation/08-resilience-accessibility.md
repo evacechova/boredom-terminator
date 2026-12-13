@@ -1,6 +1,6 @@
 # Fáze 8 – Chybové stavy a přístupnost
 
-**Větev:** `08-resilience-accessibility`. **Závisí na:** funkčním čtení a vytváření z Fází 4–7.
+**Závisí na:** funkčním čtení a vytváření z Fází 4–7.
 
 **Výsledek:** Selhání API, databáze, dlaždic nebo GPS neztratí vyplněná data a má srozumitelný další krok. Hlavní toky fungují klávesnicí.
 

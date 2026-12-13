@@ -25,6 +25,8 @@ npm run db:migrate
 
 `node-pg-migrate` applies SQL files from `migrations/` in order and records completed files in `pgmigrations`. Add a new file for each schema change instead of editing an applied migration. An existing `DATABASE_URL` in the shell takes precedence over `.env.local`.
 
+On Vercel, set `DATABASE_URL_POOLED` separately for Preview and Production using each environment's Neon branch. Apply migrations to that branch through its direct connection before deploying. The variable is required during both build and runtime. Never reuse the development connection for Production.
+
 ### Map configuration
 
 Set `NEXT_PUBLIC_CARTO_API_KEY` in ignored `.env.local`; on Vercel, configure it for the relevant environment. Restart the dev server or redeploy after changing it.

@@ -1,6 +1,6 @@
 # Fáze 9 – Ověření veřejného MVP
 
-**Větev:** `09-e2e-deployment`. **Závisí na:** dokončených Fázích 4–8.
+**Závisí na:** dokončených Fázích 4–8.
 
 **Výsledek:** Desktopový a mobilní průchod prokáže REST, databázové uložení a použitelnost veřejného MVP.
 
@@ -14,6 +14,7 @@
 4. Spustit unit/component testy, E2E, lint, formátování, typecheck a produkční build. Neduplikovat všechny chybové a DST případy do E2E.
 5. Doplnit README o instalaci, proměnné bez tajných hodnot, migrace, chování ukázek, testy a veřejnou URL. Zkontrolovat oddělení databází a atribuci mapy.
 6. Ověřit nasazení na určeném Vercel projektu. Veřejný smoke průchod kontroluje čtení, navigaci a dostupnost `/` a `/events/new`; automatické zápisové testy neběží proti produkčním datům.
+7. Před uzavřením MVP přesunout první načtení událostí na server do `async Home` a využít nativní stavy Next.js pro načítání a chybu (`loading.tsx` a `error.tsx`). Doplnit automatickou aktualizaci otevřené mapy a ve druhém prohlížeči ověřit, že nový marker přibude bez ručního obnovení stránky.
 
 ## Konec MVP
 

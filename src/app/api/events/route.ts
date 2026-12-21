@@ -1,3 +1,5 @@
+import type { ZodError } from "zod";
+import { eventInputSchema } from "@/core/events/event-input-schema";
 import { listEvents } from "@/data/events";
 import { createSeedEvents } from "@/data/seed-events";
 
@@ -8,5 +10,34 @@ export async function GET(): Promise<Response> {
     return Response.json({ demoEvents, events });
   } catch {
     return Response.json({ error: { message: "Events couldn't load." } }, { status: 500 });
+  }
+}
+
+function getFieldErrors(error: ZodError): Record<string, string> {
+  const fields: Record<string, string> = {};
+
+  for (const issue of error.issues) {
+    const field = issue.path[0];
+
+    if (typeof field === "string") {
+      fields[field] ??= issue.message;
+    }
+  }
+
+  return fields;
+}
+
+export async function POST(request: Request): Promise<Response> {
+  try {
+    const body: unknown = await request.json();
+    const result = eventInputSchema.safeParse(body);
+
+    if (!result.success) {
+      const fields = getFieldErrors(result.error);
+      return Response.json({ error: { message: "Invalid event data.", fields } }, { status: 422 });
+    }
+    return Response.json(result.data);
+  } catch {
+    return Response.json({ error: { message: "Invalid JSON." } }, { status: 400 });
   }
 }

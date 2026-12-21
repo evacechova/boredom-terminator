@@ -32,6 +32,7 @@ Serverová část zůstává ve stejné Next.js aplikaci na Vercelu. Studentka n
 Jediný aplikační model je [MapEvent](../src/core/events/types.ts). Má jednu z osmi existujících kategorií, souřadnice, `city: string`, začátek, volitelný konec, místo, popis a zdroj. MVP používá Prahu, ale typ ani databáze neomezují město na tuto hodnotu. ID a `createdAt` nové události přiděluje server.
 
 - Formulář uvádí časové pásmo události. POST přijímá místní datum (`YYYY-MM-DD`) a čas (`HH:mm`) začátku i případného konce a identifikátor časového pásma IANA. Server převede místní časy na UTC podle pásma události. Databáze uchovává časové okamžiky i pásmo. GET i POST vracejí časy ve formátu ISO 8601 v UTC spolu s pásmem pro zobrazení.
+- Pro testovací verzi platí dočasný postup z [Fáze 6](06-event-form.md#kroky).
 - Chybějící konec znamená dvě skutečně uplynulé hodiny od začátku, včetně přechodu DST. Používá se existující `getDefaultEventEnd`.
 - Výchozí filtr zahrne probíhající události (`startsAt <= now`, efektivní konec `> now`) a nadcházející se začátkem nejvýše `now + 24 hodin` včetně.
 - Konkrétní datum nahradí výchozí okno. Rozhoduje pouze začátek od půlnoci včetně do následující půlnoci bez ní v časovém pásmu filtru. Den může mít 23 nebo 25 hodin. Volba pásma filtru je otevřená v [plánu Fáze 5](05-map-panel-gps.md).

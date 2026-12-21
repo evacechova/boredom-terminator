@@ -22,8 +22,8 @@ Produkt určuje [MVP](mvp.md), spolupráci [AGENTS.md](../AGENTS.md) a aktuáln�
 - `localDateTimeToUtc` používá `@js-temporal/polyfill` a porovnává obě interpretace času kvůli DST. Rozlišuje chybu vstupu, pásma, neexistující a dvojznačný čas.
 - `filterEventsByDate` vrací `undefined` pro neplatné datum a `[]` pro platný den bez výsledků. Výchozí délku rolling okna určuje `src/config/app-config.ts`; přesná časová pravidla jsou v MVP.
 - Doménové testy chrání DST, časové hranice a chybové vstupy. Řazení včetně neměnnosti vstupu bylo ověřeno krátkým spustitelným příkladem; stejné výpočty se netestují znovu na UI vrstvě. Statické testy hlavičky nejsou povinným trvalým pokrytím.
-- `createSeedEvents(now)` vrací probíhající, blízkou a pozdější ukázku. Serverová stránka má `dynamic = "force-dynamic"`, aby časy nezůstaly podle okamžiku buildu. Ve Fázi 4 začne factory volat GET; ukázky se do databáze nepřenášejí.
-- Repository a schema úložiště ve Fázi 3 neměly skutečného volajícího, proto nevznikly. Čtení databáze zavede Fáze 4 a zápis Fáze 7.
+- GET volá `createSeedEvents(now)` při každém požadavku. Ukázky se neukládají do databáze a homepage už nepotřebuje `force-dynamic`.
+- Repository a schema úložiště ve Fázi 3 neměly skutečného volajícího, proto nevznikly.
 
 Aktuální výsledky kontrol a neověřené body patří do statusu. Spuštění, generované typy Next.js a podmínky CARTO jsou v [README](../README.md).
 
@@ -33,12 +33,10 @@ Aktuální výsledky kontrol a neověřené body patří do statusu. Spuštění
 | -------- | --------------------------------------------------------------- | ----------------------------------- |
 | 4        | Neon, migrace, GET s uloženými událostmi a dynamickými ukázkami | [4](04-database-api.md)             |
 | 5        | Filtry, URL, úplný detail, GPS a textový seznam                 | [5](05-map-panel-gps.md)            |
-| 6        | Formulář a validace                                             | [6](06-event-form.md)               |
-| 7        | Výběr polohy, vlastní POST a návrat na mapu                     | [7](07-location-persistence.md)     |
+| 6        | Formulář, validace, POST a sdílená mapa                         | [6](06-event-form.md)               |
+| 7        | Výběr polohy a návrat na mapu po uložení                        | [7](07-location-persistence.md)     |
 | 8        | API/mapové chyby a přístupnost                                  | [8](08-resilience-accessibility.md) |
 | 9        | E2E a veřejné ověření MVP                                       | [9](09-e2e-deployment.md)           |
 | Bonus 10 | Review a výběr dalšího vývoje                                   | [10](10-bonus.md)                   |
 
-Fáze 4–9 postupují sekvenčně. Fáze 9 uzavírá MVP; bonus je volitelný a jeho kandidáti nejsou schválenými funkcemi. Znovu se používají hotová mapa, doména a UI; závislosti se přidávají až při použití.
-
-Před Fází 4 dokončit rozpracovaný úklid a prověřit závislosti podle statusu.
+První část Fáze 4 je v `main` (PR #8, `15d7226`). [Druhá část](04-database-api.md#rozdělení-dodání) předchází Fázi 5. První zápis ve Fázi 6 využívá hotové databázové připojení a GET. Výběr polohy ve Fázi 7 naváže na GPS z Fáze 5. Fáze 9 uzavírá MVP. Bonus je volitelný.

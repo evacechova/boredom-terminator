@@ -17,6 +17,7 @@
 - **Další CRUD:** editace a mazání s pravidly oprávnění a zachování historie. Skončené události se zpětně neupravují; s účty musí zákaz a vazbu na autora vynucovat server.
 - **Jazyky:** soustředit UI texty i přístupné názvy do slovníků a přidat češtinu; uživatelský obsah řešit odděleně.
 - **Texty aplikace:** projít použité texty včetně chybových hlášek a sjednotit je s hravým K-pop laděním Boredom Terminator. Zachovat srozumitelnost chyb a dalšího postupu pro uživatele.
+- **Přidání události:** Našeptávač adres s převodem vybrané adresy na souřadnice vyžaduje geocodingovou službu. Samostatně zvážit kliknutí do mapy na homepage a **Add event** s předvyplněnou polohou. Zachovat zavření otevřeného detailu kliknutím do prázdné mapy.
 - **Mapa a hledání:** clusterování pinů, vlastní markery, filtr kategorií, městské části, taneční styl, jemnější typy akcí včetně tradingu a další města či komunity. Reverzní geokódování a návrh kategorie jen podle prokázané potřeby.
 - **Vizuální dokončení:** hierarchie detailu, vztah panelu a pluska, případná šipka zpět a sdílené UI prvky tam, kde ještě chybí. Hotovou komponentu nevytvářet znovu.
 - **Fotografie a zdroje:** fotografie/screenshot a případný povinný podklad akce; společně vyřešit soubory, oprávnění a moderaci.

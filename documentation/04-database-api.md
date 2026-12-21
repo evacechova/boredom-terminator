@@ -2,14 +2,14 @@
 
 **Závisí na:** uzavřeném úklidu na `main`, Fázích 2B a 3.
 
-**Výsledek:** Mapa přes vlastní `GET /api/events` načítá uložené události z PostgreSQL na Neonu a oddělené dynamické ukázky. Zápis přijde s formulářem ve Fázi 7.
+**Výsledek:** Mapa přes vlastní `GET /api/events` načítá uložené události z PostgreSQL na Neonu a oddělené dynamické ukázky.
 
 **Specifikace:** [MVP](mvp.md), zejména REST, databáze a uchování historie. Mentoring a rozsah testů řídí [AGENTS.md](../AGENTS.md).
 
 ## Rozdělení dodání
 
-- `feat/database-api`: připojení Neonu, migrace, čtení událostí, GET s dynamickými ukázkami a řízenou chybou, načítání mapy s loading, chybou a ručním retry. Tento celek je připravený na samostatné PR.
-- `feat/database-api-completion`: filtrování hotovými helpery, prázdný stav, označení ukázek, zbývající integrační a provozní ověření a README podle kroků níže. Větev vznikne z `main` po sloučení prvního PR.
+- `feat/database-api`: připojení Neonu, migrace, čtení událostí, GET s dynamickými ukázkami a řízenou chybou, načítání mapy s loading, chybou a ručním retry. Sloučeno v PR #8.
+- `feat/database-api-completion`: filtrování hotovými helpery, prázdný stav, označení ukázek, zbývající integrační a provozní ověření a README podle kroků níže. Větev založit z `main`.
 
 Rozdělení je dohodnuté se studentkou. Fáze 4 zůstává rozpracovaná do splnění všech podmínek dokončení; Fáze 5 začne až potom.
 

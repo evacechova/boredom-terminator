@@ -1,12 +1,11 @@
 # Stav a handoff
 
-> Aktualizováno 13. 12. 2026. Aktuální větev: `feat/database-api`.
+> Aktualizováno 21. 12. 2026. Aktuální větev `feat/event-form` vychází z `main` po PR #8 (`15d7226`).
 
-## Co je hotové
+## Rozpracováno
 
-- Fáze 4 má připojení Neonu, [migraci](../migrations/1797004800000_create-events.sql), [listEvents](../src/data/events.ts) a [GET](../src/app/api/events/route.ts) s uloženými událostmi, dynamickými ukázkami a řízenou chybou `500`.
-- [EventMapContainer](../src/components/event-map-container/EventMapContainer.tsx) načítá API, spojuje oba seznamy a zobrazuje loading, chybu a ruční retry. Zachovává detail a ovládání fokusu. Ukázky vznikají při GET, stránka už nepotřebuje `force-dynamic`.
-- Upravená první migrace byla po dohodě 12. 12. znovu aplikovaná na prázdném `development`. Druhá migrace nevznikla.
+- Pro [Fázi 6](06-event-form.md) jsou nainstalované React Hook Form, Zod a `@hookform/resolvers`. Implementace formuláře ani POST nezačala.
+- [MVP](mvp.md) a plány fází [6](06-event-form.md) a [7](07-location-persistence.md) počítají se sdílenou mapou a převodem pražského času na UTC na serveru.
 
 ## Mentoringový kontext
 
@@ -19,13 +18,12 @@
 
 ## Ověření a známá omezení
 
-- Neon projekt `shy-mountain-58215782`, organizace `evacechova`, region `aws-eu-central-1`, má větve `production`, `development` a `preview`. Vývojová ani preview větev nemá expiraci. Preview vzniklo z `development` a má aplikovanou první migraci.
-- Vercel má citlivou proměnnou `DATABASE_URL_POOLED` pouze pro Preview, s pooled připojením Neon větve `preview` a `sslmode=verify-full`. [Deployment commitu `838f926`](https://boredom-terminator-pnukpxq2h-evacechova.vercel.app) je READY; skutečný GET vrátil `200`, prázdné `events` a tři `demoEvents`. Před sloučením doplnit připojení a ověřit schéma pro Production podle [README](../README.md#database).
-- Migrace a skutečné `listEvents()` byly ověřené na oddělené testovací větvi včetně historie, UTC časů, souřadnic a volitelných hodnot. Lokální prohlížeč přes skutečný GET zobrazil tři ukázky a detail. Celý tok s neprázdnou databází zatím ověřený není.
-- Prošlo 44 testů v 8 sadách, lint, typecheck a formátování změněných souborů. Build prošel i ve Vercelu. Izolované kontroly potvrdily řízenou chybu GET bez interních detailů a ignorování odpovědi i chyby po úklidu efektu.
-- Playwright při šířce 390 a 1280 px se simulovaným API ověřil loading, chybu a ruční retry až po otevření detailu. Hlášky zůstávají uvnitř mapy a mimo zoom, přidání události je dostupné. Kontrola komentářů a potlačení kontrol nemá nálezy.
-- Dlaždice CARTO při poslední kontrole vracely 403; studentka výpadek potvrdila a zatím se neřeší. Předání navigace do mobilní Google Maps aplikace zůstává neověřené.
+- Na `feat/event-form` prošly `npm ls --all`, kontrola verzí proti lockfilu, příklad validace přes `zodResolver`, Prettier změněné dokumentace a `git diff --check`. Při commitu běží `npm test`. Build se po instalaci nespouštěl.
+- V první části Fáze 4 prošlo 44 testů, lint, typecheck a build. Migrace a `listEvents()` prošly na oddělené testovací větvi. GET na Preview vrátil tři ukázky při prázdném seznamu uložených událostí. Celý průchod s uloženými událostmi zbývá ověřit.
+- Neon má větve `development`, `preview` a `production`. Při poslední kontrole měl Vercel `DATABASE_URL_POOLED` pouze pro Preview. Pro Production ověřit připojení a schéma podle [README](../README.md#database).
+- Dlaždice CARTO při poslední kontrole vracely 403. Předání navigace do mobilní aplikace Google Maps zůstává neověřené.
 
 ## Otevřené a další krok
 
-`feat/database-api` je připravená na samostatný draft PR do `main`; návrh čeká na schválení studentkou. Před sloučením zbývá produkční konfigurace a kontrola mapy a detailu na Preview. Další implementace pokračuje až po sloučení podle [rozdělení Fáze 4](04-database-api.md#rozdělení-dodání). Fáze 4 není uzavřená.
+- Na této větvi začít [krokem 1](06-event-form.md#kroky). Nechat studentku rozhodnout o serverové či klientské roli stránky a formuláře. Ověřit otevření `/events/new` přes plusko i přímo.
+- PR #8 pokryl jen [první část Fáze 4](04-database-api.md#rozdělení-dodání). Před Fází 5 zbývá dokončit druhou část.

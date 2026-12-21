@@ -31,7 +31,7 @@ Serverová část zůstává ve stejné Next.js aplikaci na Vercelu. Studentka n
 
 Jediný aplikační model je [MapEvent](../src/core/events/types.ts). Má jednu z osmi existujících kategorií, souřadnice, `city: string`, začátek, volitelný konec, místo, popis a zdroj. MVP používá Prahu, ale typ ani databáze neomezují město na tuto hodnotu. ID a `createdAt` nové události přiděluje server.
 
-- Vstup a zobrazení používají `Europe/Prague`; API předává časy jako UTC ISO, databáze uchovává časové okamžiky.
+- Formulář, vstup POST a zobrazení používají `Europe/Prague`. POST přijímá místní datum (`YYYY-MM-DD`) a čas (`HH:mm`) začátku i případného konce. Server je po ověření převede na UTC. Databáze uchovává časové okamžiky a odpovědi GET i POST vracejí časy v UTC ve formátu ISO 8601.
 - Chybějící konec znamená dvě skutečně uplynulé hodiny od začátku, včetně přechodu DST. Používá se existující `getDefaultEventEnd`.
 - Výchozí filtr zahrne probíhající události (`startsAt <= now`, efektivní konec `> now`) a nadcházející se začátkem nejvýše `now + 24 hodin` včetně.
 - Konkrétní datum nahradí výchozí okno. Rozhoduje pouze začátek od pražské půlnoci včetně do následující půlnoci bez ní; den může mít 23 nebo 25 hodin.
@@ -66,7 +66,11 @@ Ukázky vytváří existující `createSeedEvents(now)` při každém GET se sta
 
 ## Přidání události
 
-Route `/events/new` obsahuje jeden rolovací formulář: základ, čas, poloha, volitelné údaje a uložení. Na mobilu má vlastní plnoširokou mapovou sekci; na desktopu plovoucí formulář nad interaktivní mapou.
+Plusko otevře `/events/new` s jedním rolovacím formulářem. Při přechodu z homepage zůstane zachovaný výřez mapy. Přímý odkaz otevře formulář s výchozí mapou Prahy.
+
+Na desktopu formulář plave nad interaktivní mapou. Výběr polohy se projeví hned. Na mobilu formulář překryje celou mapu. **Choose on map** zobrazí původní mapu přes celou obrazovku. **Confirm location** vrátí návštěvníka do rozepsaného formuláře s vybranou polohou. Místo je volitelný text a neurčuje souřadnice.
+
+Zrušení mobilního výběru zachová rozepsaná pole i poslední potvrzenou polohu. Pokud dosud žádná nebyla, poloha zůstane prázdná. Na mobilu lze klávesnicí ovládat jen viditelnou obrazovku. Zavření celého formuláře zahodí rozepsané hodnoty včetně polohy.
 
 | Pole            | Pravidlo                                                                     |
 | --------------- | ---------------------------------------------------------------------------- |

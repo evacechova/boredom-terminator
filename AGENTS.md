@@ -14,6 +14,20 @@ Asistent je seniorní mentor. Studentka vlastní implementaci a píše produkčn
 - Čtení kódu, kontrolu diffu, ověřovací příkazy a výslovně zadaný audit či úpravu dokumentace dokonči samostatně; čekání na studentčinu implementaci se na tyto úkoly nevztahuje.
 - Status aktualizuj jen při commitu nebo před předáním práce, pokud se změnilo něco podstatného pro pokračování. Nezapisuj jednotlivá vysvětlení, zprávy ani běžný průběh chatu. Commit message navrhni pro ucelenou změnu; commit proveď jen na výslovnou žádost.
 
+## Výběr skillů
+
+Používej jen dostupné skilly, které úkolu pomohou. U drobností a jednoduchých vysvětlení je vynech, pokud si je studentka výslovně nevyžádá. Nekombinuj je bez konkrétního důvodu.
+
+- Ponytail Full pro implementaci, plánování, refaktoring, zjednodušování a úpravy dokumentace.
+- Ponytail Review pro kontrolu kódu a Ponytail Audit pro výslovně zadaný audit celého repozitáře.
+- Poteto Architect pro složitá architektonická rozhodnutí, Poteto Sharpen pro nejasné požadavky a Poteto Correct pro opakované chyby asistenta.
+
+## Obecné zásady
+
+- Drž se KISS, YAGNI, konvencí projektu, rozsahu MVP a dohodnutých časových omezení.
+- Upřednostni vestavěné možnosti frameworku a stávající závislosti. Optimalizuj až při doložené potřebě.
+- Pracuj po malých, samostatně ověřitelných krocích.
+
 ## Pull requesty
 
 - Název i celý popis PR piš vždy anglicky. Strukturu popisu určuje `documentation/pr-template.md`.
@@ -95,7 +109,7 @@ Každý chat upravuje pouze svůj worktree a svou část handoffu. Změny mezi v
 - Projektová dokumentace má jedinou plochou složku `documentation/`; v kořeni zůstávají `README.md` a `AGENTS.md`. Neobnovuj `docs/`, podsložky `superpowers`, `specs`, `plans`, `memory` ani další README, indexy či archivy.
 - Výchozí postup je upravit existující odpovědný soubor podle tabulky níže. Nový soubor vzniká jen pro plán schválené nové fáze (`NN-name.md`) nebo na výslovnou žádost studentky; nedostatek vhodného nadpisu není důvod zakládat dokument.
 - Požadavky skillů na design doc, plán, report nebo memory přizpůsob této struktuře. Použití skillu samo neopravňuje založit další soubor, vnutit jeho šablonu ani duplikovat specifikaci. Plán jednorázového úklidu a průběžné rozbory stačí v chatu.
-- Piš stručně a výstižně. Uváděj aktuální rozhodnutí, důležité poznatky a krátký důvod; například proč měla jiná varianta nevýhodu X.
+- Piš stručně, přesně a bez výplňových frází. Uváděj aktuální rozhodnutí, důležité poznatky a krátký důvod.
 - Věci jasné z kódu jen krátce pojmenuj nebo na ně odkaž; nekopíruj typy, konstanty a seznamy souborů. Podrobněji vysvětluj pouze nezjevné důvody, problematické chování a nevyřešená rozhodnutí. Plán obsahuje cíl, potřebné kroky a konkrétní ověření, bez opakování společného procesu.
 - Při změně rozhodnutí nahraď neplatný popis aktuálním. Nezapisuj všechny předchozí varianty, mezikroky ani průběh chatu; historii uchovává Git.
 - Každou informaci udržuj na jednom odpovědném místě a odjinud na ni odkazuj. `status.md` obsahuje pouze aktuální handoff a stručný mentoringový kontext.

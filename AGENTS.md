@@ -112,6 +112,7 @@ Každý chat upravuje pouze svůj worktree a svou část handoffu. Změny mezi v
 - Piš stručně, přesně a bez výplňových frází. Uváděj aktuální rozhodnutí, důležité poznatky a krátký důvod.
 - Věci jasné z kódu jen krátce pojmenuj nebo na ně odkaž; nekopíruj typy, konstanty a seznamy souborů. Podrobněji vysvětluj pouze nezjevné důvody, problematické chování a nevyřešená rozhodnutí. Plán obsahuje cíl, potřebné kroky a konkrétní ověření, bez opakování společného procesu.
 - Při změně rozhodnutí nahraď neplatný popis aktuálním. Nezapisuj všechny předchozí varianty, mezikroky ani průběh chatu; historii uchovává Git.
+- Při doplňování nebo přesunu informací zachovej ostatní dohodnuté požadavky, rozhodnutí, nápady i podmínky ověření. Konkrétní bod změň nebo smaž jen po výslovné dohodě se studentkou. Před dokončením projdi diff a ověř, že každý odebraný bod má nové místo nebo odpovídá dohodnuté změně.
 - Každou informaci udržuj na jednom odpovědném místě a odjinud na ni odkazuj. `status.md` obsahuje pouze aktuální handoff a stručný mentoringový kontext.
 
 ## Dokumentační autorita

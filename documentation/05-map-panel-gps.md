@@ -6,6 +6,8 @@
 
 **Specifikace:** [MVP](mvp.md), části Mapa a detail, Selhání a přístupnost.
 
+Před úpravou filtru podle data určit jedno pásmo pro celý seznam. Zvážit místní pásmo návštěvníka a dopad na stejný odkaz otevřený v různých pásmech.
+
 ## Soubory a odpovědnosti
 
 - Existující `EventMapContainer`: zdrojový stav, odvozené filtrované události a jediný výběr.

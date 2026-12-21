@@ -17,10 +17,11 @@
 - **Další CRUD:** editace a mazání s pravidly oprávnění a zachování historie. Skončené události se zpětně neupravují; s účty musí zákaz a vazbu na autora vynucovat server.
 - **Jazyky:** soustředit UI texty i přístupné názvy do slovníků a přidat češtinu; uživatelský obsah řešit odděleně.
 - **Texty aplikace:** projít použité texty včetně chybových hlášek a sjednotit je s hravým K-pop laděním Boredom Terminator. Zachovat srozumitelnost chyb a dalšího postupu pro uživatele.
-- **Přidání události:** Našeptávač adres s převodem vybrané adresy na souřadnice vyžaduje geocodingovou službu. Samostatně zvážit kliknutí do mapy na homepage a **Add event** s předvyplněnou polohou. Zachovat zavření otevřeného detailu kliknutím do prázdné mapy.
+- **Výběr polohy události na mapě:** Začít bez pinu. Polohu vybrat kliknutím a upravit kliknutím či přetažením. Na desktopu se změna projeví hned. Na mobilu potvrzení použije nový bod, zrušení zachová předchozí polohu nebo prázdný výběr. Obě akce zachovají rozepsaná pole. Zvážit GPS jako alternativu při výpadku dlaždic, otevření formuláře z bodu na mapě, přetažení pinu z formuláře a doplnění pásma či města podle bodu. Zachovat výběr bez přetahování a zavření detailu kliknutím do prázdné mapy.
+- **Našeptávač adres:** Při psaní do pole `Address` nabízet odpovídající adresy. Vybranou adresu převést na souřadnice pomocí geokódovací služby. Zvážit potvrzení výsledného pinu.
 - **Mapa a hledání:** clusterování pinů, vlastní markery, filtr kategorií, městské části, taneční styl, jemnější typy akcí včetně tradingu a další města či komunity. Reverzní geokódování a návrh kategorie jen podle prokázané potřeby.
 - **Vizuální dokončení:** hierarchie detailu, vztah panelu a pluska, případná šipka zpět a sdílené UI prvky tam, kde ještě chybí. Hotovou komponentu nevytvářet znovu.
-- **Fotografie a zdroje:** fotografie/screenshot a případný povinný podklad akce; společně vyřešit soubory, oprávnění a moderaci.
+- **Fotografie a zdroje:** Přidání fotek nebo snímků obrazovky. Zvážit, zda má být podklad akce povinný. V návrhu formuláře může být neaktivní pole pro soubory. Před zapojením nahrávání vyřešit úložiště, limity, oprávnění a moderaci.
 - **Důvěryhodnost a moderace:** potvrzení konání, výzva autorovi k potvrzení pokračování, odhalování duplicit, nahlašování a administrace. Reputace až s jasnou identitou; AI je případná pomoc, ne předpoklad.
 - **Bohatší komunita:** plný detail, komentáře, aktualizace, galerie minulých akcí, hledání doprovodu a sdílení hudebního vkusu. Závisí na identitě a moderaci; odměny a gamifikace vyžadují samostatné rozhodnutí.
 - **Draft formuláře:** automatické uložení rozpracovaného obsahu, obnovení a zahození; vyčištění po úspěšném vytvoření a chování při změně schématu.

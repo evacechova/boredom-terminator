@@ -9,7 +9,7 @@ Mobile-first web pro objevování pražských K-pop akcí na mapě. Bez registra
 - Mapa Prahy, ukázkové události a události přidané návštěvníky.
 - Výchozí probíhající a nadcházející události do 24 hodin; alternativně filtr konkrétního dne.
 - Detail události, Google Maps navigace a volitelný zdrojový odkaz.
-- Formulář, výběr polohy mapou nebo GPS a trvalé uložení na serveru.
+- Formulář a trvalé uložení na serveru.
 - Použitelné loading, empty a error stavy, textový fallback mapy a ovládání klávesnicí.
 - Vlastní REST API v Next.js a PostgreSQL na Neonu. Vytvořené události vidí všichni návštěvníci.
 
@@ -19,7 +19,7 @@ Mimo MVP: účty, editace a mazání událostí, městské části, filtr katego
 
 Next.js App Router, React, TypeScript, npm; Leaflet + React Leaflet, CARTO Positron, Tailwind + daisyUI a Geist Sans. Formulář používá React Hook Form a Zod; ověření Jest + Testing Library a Playwright Chromium.
 
-Primární jazyk rozhraní je angličtina; datum a čas se zobrazují anglicky v pásmu `Europe/Prague`.
+Primární jazyk rozhraní je angličtina. Datum a čas v detailu se formátují anglicky v místním čase události.
 
 Vzhled je minimalistický, hravý a „cute“, s vlastním světlým tématem. Konkrétní barevné tokeny se udržují v `globals.css`.
 
@@ -31,10 +31,10 @@ Serverová část zůstává ve stejné Next.js aplikaci na Vercelu. Studentka n
 
 Jediný aplikační model je [MapEvent](../src/core/events/types.ts). Má jednu z osmi existujících kategorií, souřadnice, `city: string`, začátek, volitelný konec, místo, popis a zdroj. MVP používá Prahu, ale typ ani databáze neomezují město na tuto hodnotu. ID a `createdAt` nové události přiděluje server.
 
-- Formulář, vstup POST a zobrazení používají `Europe/Prague`. POST přijímá místní datum (`YYYY-MM-DD`) a čas (`HH:mm`) začátku i případného konce. Server je po ověření převede na UTC. Databáze uchovává časové okamžiky a odpovědi GET i POST vracejí časy v UTC ve formátu ISO 8601.
+- Formulář uvádí časové pásmo události. POST přijímá místní datum (`YYYY-MM-DD`) a čas (`HH:mm`) začátku i případného konce a identifikátor časového pásma IANA. Server převede místní časy na UTC podle pásma události. Databáze uchovává časové okamžiky i pásmo. GET i POST vracejí časy ve formátu ISO 8601 v UTC spolu s pásmem pro zobrazení.
 - Chybějící konec znamená dvě skutečně uplynulé hodiny od začátku, včetně přechodu DST. Používá se existující `getDefaultEventEnd`.
 - Výchozí filtr zahrne probíhající události (`startsAt <= now`, efektivní konec `> now`) a nadcházející se začátkem nejvýše `now + 24 hodin` včetně.
-- Konkrétní datum nahradí výchozí okno. Rozhoduje pouze začátek od pražské půlnoci včetně do následující půlnoci bez ní; den může mít 23 nebo 25 hodin.
+- Konkrétní datum nahradí výchozí okno. Rozhoduje pouze začátek od půlnoci včetně do následující půlnoci bez ní v časovém pásmu filtru. Den může mít 23 nebo 25 hodin. Volba pásma filtru je otevřená v [plánu Fáze 5](05-map-panel-gps.md).
 - Neexistující i dvojznačný místní čas se odmítne s rozlišitelnou chybou. Převod nesmí tiše změnit zadaný okamžik.
 - Zobrazené události se řadí vzestupně podle začátku. Čisté funkce nemění vstupy a aktuální čas přijímají zvenku.
 - Historie se automaticky nemaže. Skrytí filtrem nemění data; načtení nesmí odmítat událost jen proto, že už skončila.
@@ -68,24 +68,22 @@ Ukázky vytváří existující `createSeedEvents(now)` při každém GET se sta
 
 Plusko otevře `/events/new` s jedním rolovacím formulářem. Při přechodu z homepage zůstane zachovaný výřez mapy. Přímý odkaz otevře formulář s výchozí mapou Prahy.
 
-Na desktopu formulář plave nad interaktivní mapou. Výběr polohy se projeví hned. Na mobilu formulář překryje celou mapu. **Choose on map** zobrazí původní mapu přes celou obrazovku. **Confirm location** vrátí návštěvníka do rozepsaného formuláře s vybranou polohou. Místo je volitelný text a neurčuje souřadnice.
-
-Zrušení mobilního výběru zachová rozepsaná pole i poslední potvrzenou polohu. Pokud dosud žádná nebyla, poloha zůstane prázdná. Na mobilu lze klávesnicí ovládat jen viditelnou obrazovku. Zavření celého formuláře zahodí rozepsané hodnoty včetně polohy.
+Na desktopu formulář plave nad interaktivní mapou. Na mobilu formulář překryje celou mapu a klávesnicí lze ovládat jen viditelnou obrazovku. Zavření formuláře zahodí rozepsané hodnoty.
 
 | Pole            | Pravidlo                                                                     |
 | --------------- | ---------------------------------------------------------------------------- |
 | Název           | Povinný, po trimu 1–100 znaků.                                               |
 | Kategorie       | Jedna z osmi hodnot modelu.                                                  |
-| Datum a začátek | Povinné, pražský místní čas.                                                 |
+| Datum a začátek | Povinné, místní čas události.                                                |
 | Konec           | Volitelný; výsledný konec musí být po začátku a při vytváření v budoucnosti. |
-| Poloha          | Povinné konečné souřadnice v rozsazích ±90 a ±180; město Praha.              |
-| Místo           | Volitelné, po trimu nejvýše 120 znaků.                                       |
+| Poloha          | Povinné konečné souřadnice v rozsazích ±90 a ±180, bez omezení na Prahu.     |
+| Adresa          | Volitelná, po trimu nejvýše 120 znaků.                                       |
 | Popis           | Volitelný, nejvýše 500 znaků, zobrazený jako text.                           |
 | Zdroj           | Volitelný HTTP(S) odkaz, nejvýše 2048 znaků.                                 |
 
 Validace běží po opuštění upraveného pole a při odeslání celého formuláře. Chyby jsou u polí, propojené přes `aria-invalid` a `aria-describedby`; chybný submit přesune fokus na první chybu a zachová hodnoty. Serverová validace je rozhodující a používá stejná odpovídající pravidla.
 
-Výchozí mapa nemá pin. Kliknutí nebo úspěšná GPS ho vytvoří; další kliknutí a přetažení mění tutéž polohu. Ukládají se poslední souřadnice pinu. Zamítnutí GPS neblokuje ruční výběr; timeout a nedostupnost nabídnou opakování.
+Způsob získání reálných souřadnic pro veřejný formulář zůstává otevřený. Náhodné body jsou vyhrazené pro testování. Výběr polohy na mapě je v [backlogu](10-bonus.md#kandidáti-k-pozdějšímu-výběru).
 
 Po potvrzeném zápisu se aplikace vrátí na mapu, použije událost z odpovědi POST, zajistí její viditelnost, vycentruje ji, otevře detail a zobrazí `Event added`. Úspěch není podmíněný následným GET; chyba obnovení seznamu nesmí zpochybnit potvrzený zápis ani vyvolat opakované vytvoření. Jednorázový stav návratu se odstraní; reload zachová událost, ale neotevře panel. Při chybě ukládání zůstane formulář vyplněný, zobrazí příčinu a umožní další postup; během ukládání se blokuje opakovaný submit.
 
@@ -94,7 +92,7 @@ Po potvrzeném zápisu se aplikace vrátí na mapu, použije událost z odpověd
 - Chyba GET není prázdný seznam. Zobrazí se chyba a `Try again`; při opakovaném načítání se nezahodí již zobrazená data. Bez připojení se nepotvrzuje uložení.
 - Chyba POST zachová formulář; síťová chyba po odeslání nemusí znamenat, že zápis neproběhl. POST se automaticky neopakuje a UI nesmí tvrdit neověřený výsledek.
 - Selhání dlaždic zobrazí `Map couldn't load`, `Try again` a textový seznam se stejnými filtry, řazením a externími odkazy. Poskytovatel se automaticky nemění.
-- Ve formuláři výpadek dlaždic zachová hodnoty a vypne výběr na prázdném podkladu. GPS může dodat polohu i bez dlaždic; bez použitelné mapy i GPS zůstává výběr blokovaný s vysvětlením.
+- Výpadek dlaždic zachová rozepsané hodnoty formuláře.
 - Prázdný filtr ponechá mapu a `Add event`; nabídne `No events found for these filters` a `Reset filters`.
 - Markery mají přístupné názvy a klávesnicové ovládání. Ovládací prvky mají popisky a viditelný fokus; barva není jedinou informací, text má použitelný kontrast. Totéž platí pro fallback a chybové stavy.
 - CARTO vyžaduje viditelnou atribuci OpenStreetMap a CARTO; provozní poznámka je v [README](../README.md#map-configuration).

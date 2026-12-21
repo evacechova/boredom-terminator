@@ -34,9 +34,9 @@ Aktuální výsledky kontrol a neověřené body patří do statusu. Spuštění
 | 4        | Neon, migrace, GET s uloženými událostmi a dynamickými ukázkami | [4](04-database-api.md)             |
 | 5        | Filtry, URL, úplný detail, GPS a textový seznam                 | [5](05-map-panel-gps.md)            |
 | 6        | Formulář, validace, POST a sdílená mapa                         | [6](06-event-form.md)               |
-| 7        | Výběr polohy a návrat na mapu po uložení                        | [7](07-location-persistence.md)     |
+| 7        | Návrat na mapu po uložení                                       | [7](07-location-persistence.md)     |
 | 8        | API/mapové chyby a přístupnost                                  | [8](08-resilience-accessibility.md) |
 | 9        | E2E a veřejné ověření MVP                                       | [9](09-e2e-deployment.md)           |
 | Bonus 10 | Review a výběr dalšího vývoje                                   | [10](10-bonus.md)                   |
 
-První část Fáze 4 je v `main` (PR #8, `15d7226`). [Druhá část](04-database-api.md#rozdělení-dodání) předchází Fázi 5. První zápis ve Fázi 6 využívá hotové databázové připojení a GET. Výběr polohy ve Fázi 7 naváže na GPS z Fáze 5. Fáze 9 uzavírá MVP. Bonus je volitelný.
+První část Fáze 4 je v `main` (PR #8, `15d7226`). [Druhá část](04-database-api.md#rozdělení-dodání) předchází Fázi 5. První zápis ve Fázi 6 využívá hotové databázové připojení a GET. Fáze 9 uzavírá MVP. Bonus je volitelný.

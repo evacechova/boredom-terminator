@@ -23,11 +23,12 @@
 
 - Na `feat/event-form` prošlo 44 testů, lint a typecheck. V prohlížeči prošlo otevření formuláře přes plusko i napřímo, fokus na první chybu a kontrola rozložení hlášek při šířce 320 px. Celorepozitářový Prettier hlásí dvě beze změny ponechané položky v `.agents/skills`. Produkční build pro tuto část neproběhl.
 - Lokální HTTP kontrola ověřila odpovědi `400`, `422` s chybami pro `title` i `latitude` a `200` s názvem oříznutým Zodem.
+- [Migrace časového pásma](../migrations/1797852000000_add-event-time-zone.sql) prošla na vývojové databázi Neon. Ověřený je záznam v `pgmigrations` a sloupec `events.time_zone` typu `text NOT NULL` s výchozí hodnotou `Europe/Prague`.
 - V první části Fáze 4 prošlo 44 testů, lint, typecheck a build. Migrace a `listEvents()` prošly na oddělené testovací větvi. GET na Preview vrátil tři ukázky při prázdném seznamu uložených událostí. Celý průchod s uloženými událostmi zbývá ověřit.
 - Neon má větve `development`, `preview` a `production`. Při poslední kontrole měl Vercel `DATABASE_URL_POOLED` pouze pro Preview. Pro Production ověřit připojení a schéma podle [README](../README.md#database).
 - Dlaždice CARTO při poslední kontrole vracely 403. Předání navigace do mobilní aplikace Google Maps zůstává neověřené.
 
 ## Otevřené a další krok
 
-- Pokračovat testovacím zápisem v pevném pásmu podle [Fáze 6](06-event-form.md#kroky).
+- Přidat časové pásmo do `MapEvent`, načítání a ukázek. Potom připravit testovací zápis v pevném pásmu podle [Fáze 6](06-event-form.md#kroky).
 - PR #8 pokryl jen [první část Fáze 4](04-database-api.md#rozdělení-dodání). Před Fází 5 zbývá dokončit druhou část.

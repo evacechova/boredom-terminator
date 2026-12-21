@@ -13,6 +13,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "random_play_dance",
       startsAt,
       endsAt: getDefaultEventEnd(startsAt),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",
@@ -27,6 +28,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "cover_shoot",
       startsAt: new Date(now.getTime() + 7 * hourInMs).toISOString(),
       endsAt: new Date(now.getTime() + 10 * hourInMs).toISOString(),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",
@@ -41,6 +43,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "fan_event",
       startsAt: new Date(now.getTime() + 72 * hourInMs).toISOString(),
       endsAt: new Date(now.getTime() + 240 * hourInMs).toISOString(),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",

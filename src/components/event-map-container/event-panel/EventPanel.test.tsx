@@ -8,6 +8,7 @@ describe("EventPanel", () => {
     title: "Test concert",
     category: "concert",
     createdAt: "2026-11-01T12:00:00Z",
+    timeZone: "Europe/Prague",
     location: {
       city: "Praha",
       latitude: 50.08,

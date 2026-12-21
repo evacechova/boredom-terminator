@@ -22,6 +22,7 @@ export type MapEvent = {
   };
   startsAt: string;
   endsAt?: string;
+  timeZone: string;
   description?: string;
   sourceUrl?: string;
   venueName?: string;

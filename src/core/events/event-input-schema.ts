@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { defaultEventTimeZone } from "@/config/app-config";
+import { defaultEventCity, defaultEventTimeZone } from "@/config/app-config";
 import { getDefaultEventEnd } from "./get-default-event-end";
 import { localDateTimeToUtc } from "./local-date-time-to-utc";
 import { eventCategories } from "./types";
@@ -76,14 +76,26 @@ const schedule = z
     return { ...fields, startsAt, endsAt };
   });
 
+const location = z
+  .object({
+    latitude: z.number("Enter a latitude.").min(-90, "Minimum is −90.").max(90, "Maximum is 90."),
+    longitude: z
+      .number("Enter a longitude.")
+      .min(-180, "Minimum is −180.")
+      .max(180, "Maximum is 180."),
+  })
+  .transform((fields) => {
+    const location = {
+      city: defaultEventCity,
+      latitude: fields.latitude,
+      longitude: fields.longitude,
+    };
+    return { ...fields, location };
+  });
+
 const details = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(100, "Use at most 100 characters."),
   category: z.enum(eventCategories, "Choose a category."),
-  latitude: z.number("Enter a latitude.").min(-90, "Minimum is −90.").max(90, "Maximum is 90."),
-  longitude: z
-    .number("Enter a longitude.")
-    .min(-180, "Minimum is −180.")
-    .max(180, "Maximum is 180."),
   venueName: z.string().trim().max(120, "Use at most 120 characters.").optional(),
   description: z.string().max(500, "Use at most 500 characters.").optional(),
   sourceUrl: z
@@ -94,6 +106,6 @@ const details = z.object({
     .optional(),
 });
 
-export const eventInputSchema = details.and(schedule);
+export const eventInputSchema = details.and(schedule).and(location);
 export type EventFormValues = z.input<typeof eventInputSchema>;
 export type CreateEventInput = z.output<typeof eventInputSchema>;

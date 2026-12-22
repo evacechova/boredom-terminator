@@ -28,16 +28,16 @@ function getFieldErrors(error: ZodError): Record<string, string> {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  let body: unknown;
   try {
-    const body: unknown = await request.json();
-    const result = eventInputSchema.safeParse(body);
-
-    if (!result.success) {
-      const fields = getFieldErrors(result.error);
-      return Response.json({ error: { message: "Invalid event data.", fields } }, { status: 422 });
-    }
-    return Response.json(result.data);
+    body = await request.json();
   } catch {
     return Response.json({ error: { message: "Invalid JSON." } }, { status: 400 });
   }
+  const result = eventInputSchema.safeParse(body);
+  if (!result.success) {
+    const fields = getFieldErrors(result.error);
+    return Response.json({ error: { message: "Invalid event data.", fields } }, { status: 422 });
+  }
+  return Response.json(result.data);
 }

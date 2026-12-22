@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { defaultEventTimeZone } from "@/config/app-config";
 import { getDefaultEventEnd } from "./get-default-event-end";
 import { localDateTimeToUtc } from "./local-date-time-to-utc";
 import { eventCategories } from "./types";
@@ -19,12 +20,11 @@ const resolveEnd = (date?: string, time?: string) => {
   if (!time) {
     return { field: "endTime", message: "Enter an end time." };
   }
-  const end = localDateTimeToUtc(date, time, "Europe/Prague");
+  const end = localDateTimeToUtc(date, time, defaultEventTimeZone);
   if (!end.ok) {
-    if (end.error === "invalid_input") {
-      return null;
-    }
-    return { field: "endTime", message: timeErrors[end.error] };
+    const message =
+      end.error === "invalid_input" ? "Enter a valid end date and time." : timeErrors[end.error];
+    return { field: "endTime", message };
   }
   return end.value;
 };
@@ -38,33 +38,42 @@ const schedule = z
       .union([z.iso.time({ precision: -1 }), z.literal("")], "Enter a valid end time.")
       .optional(),
   })
-  .superRefine(({ startDate, startTime, endDate, endTime }, ctx) => {
+  .transform((fields, ctx) => {
+    const { startDate, startTime, endDate, endTime } = fields;
     const error = (field: string, message: string) =>
       ctx.addIssue({ code: "custom", path: [field], message });
 
-    const start = localDateTimeToUtc(startDate, startTime, "Europe/Prague");
-    if (!start.ok && start.error !== "invalid_input") {
-      error("startTime", timeErrors[start.error]);
+    const start = localDateTimeToUtc(startDate, startTime, defaultEventTimeZone);
+    if (!start.ok) {
+      const message =
+        start.error === "invalid_input"
+          ? "Enter a valid start date and time."
+          : timeErrors[start.error];
+      error("startTime", message);
     }
 
     const end = resolveEnd(endDate, endTime);
-    if (end === null) {
-      return;
-    }
     if (typeof end === "object") {
-      return error(end.field, end.message);
+      error(end.field, end.message);
+      return z.NEVER;
     }
     if (!start.ok) {
-      return;
+      return z.NEVER;
     }
 
-    const endMs = Date.parse(end ?? getDefaultEventEnd(start.value));
-    if (endMs <= Date.parse(start.value)) {
-      return error("endTime", "End must be after the start.");
+    const startsAt = start.value;
+    const endsAt = end ?? getDefaultEventEnd(startsAt);
+    const endMs = Date.parse(endsAt);
+    if (endMs <= Date.parse(startsAt)) {
+      error("endTime", "End must be after the start.");
+      return z.NEVER;
     }
     if (endMs <= Date.now()) {
       error(end ? "endTime" : "startTime", "The event must end in the future.");
+      return z.NEVER;
     }
+
+    return { ...fields, startsAt, endsAt };
   });
 
 const details = z.object({

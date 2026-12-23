@@ -90,7 +90,7 @@ export const EventForm = () => {
           }
           setEdited(null);
           if (scheduleFields.some((key) => key === name)) {
-            void trigger([name, ...scheduleFields.filter((key) => errors[key])]);
+            void trigger([...scheduleFields]);
           } else {
             void trigger(name);
           }

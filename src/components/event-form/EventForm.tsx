@@ -17,15 +17,37 @@ const scheduleFields = ["startDate", "startTime", "endDate", "endTime"] as const
 export const EventForm = () => {
   const [edited, setEdited] = useState<keyof EventFormValues | null>(null);
   const [checked, setChecked] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const {
     register,
     handleSubmit,
     trigger,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<EventFormValues, unknown, CreateEventInput>({
     resolver: zodResolver(eventInputSchema),
     reValidateMode: "onSubmit",
   });
+
+  const submitEvent = async (data: CreateEventInput) => {
+    setChecked(false);
+    setSubmitError("");
+
+    try {
+      const response = await fetch("/api/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (response.status === 201) {
+        setChecked(true);
+        return;
+      }
+
+      setSubmitError("Couldn't save the event.");
+    } catch {
+      setSubmitError("Couldn't confirm whether the event was saved. Check your connection.");
+    }
+  };
 
   const field = (name: keyof EventFormValues, label: string, type = "text", required = false) => {
     const message = errors[name]?.message;
@@ -98,10 +120,7 @@ export const EventForm = () => {
       className="mx-auto grid w-full max-w-lg gap-5 p-5 sm:p-8"
       aria-labelledby="event-heading"
       noValidate
-      onSubmit={handleSubmit(
-        () => setChecked(true),
-        () => setChecked(false),
-      )}
+      onSubmit={handleSubmit(submitEvent, () => setChecked(false))}
     >
       <header className="flex items-center justify-between">
         <h2 id="event-heading" className="text-2xl font-semibold">
@@ -131,11 +150,14 @@ export const EventForm = () => {
       {field("description", "Description", "textarea")}
       {field("sourceUrl", "Source link", "url")}
       <p role="status" className="text-sm">
-        {checked
-          ? "Details checked. No event was saved."
-          : "Saving is not available yet. You can check your details below."}
+        {checked ? "Event added." : ""}
       </p>
-      <button type="submit" className="btn btn-primary">
+      {submitError && (
+        <p role="alert" className="text-sm text-error">
+          {submitError}
+        </p>
+      )}
+      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
         Add event
       </button>
     </form>

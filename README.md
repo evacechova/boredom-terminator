@@ -27,6 +27,8 @@ npm run db:migrate
 
 On Vercel, set `DATABASE_URL_POOLED` separately for Preview and Production using each environment's Neon branch. Apply migrations to that branch through its direct connection before deploying. The variable is required during both build and runtime. Never reuse the development connection for Production.
 
+Set `NEON_DEVELOPMENT_ENDPOINT_ID` in both environments to the endpoint ID of the Neon **development** branch. Use the first part of the development database hostname without the `-pooler` suffix. Production builds enable the event form and POST only when this setting is valid and the application connects to a different Neon endpoint. `npm run dev` allows the development connection.
+
 ### Map configuration
 
 Set `NEXT_PUBLIC_CARTO_API_KEY` in ignored `.env.local`; on Vercel, configure it for the relevant environment. Restart the dev server or redeploy after changing it.

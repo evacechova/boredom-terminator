@@ -25,7 +25,7 @@ První průchod na větvi `feat/event-form` využije databázi z Fáze 4 a časo
 9. Oddělit načítání událostí, markery, detail a plusko od společné mapy.
 10. Dokončit mobilní rozložení a nemodální plovoucí panel na desktopu podle MVP.
 
-Před zapojením zápisu zkontrolovat konfiguraci databáze na serveru. Pokud nasazená aplikace míří na větev Neon Development, stránka formulář nevykreslí (`return null`) a POST odmítne požadavek před zápisem, i při přímém volání API. Při implementaci určit, jak server ověří cílovou větev. Lokální vývoj s Neon Development zůstává povolený podle [README](../README.md#database).
+Před zapojením zápisu zkontrolovat [konfiguraci vývojového endpointu](../README.md#database). Pokud nasazená aplikace míří na tento endpoint nebo konfigurace chybí, stránka formulář nevykreslí a POST vrátí `503` i při přímém volání API. Lokální vývoj s Neon Development zůstává povolený.
 
 ## Ověření a konec
 

@@ -1,5 +1,6 @@
 import type { ZodError } from "zod";
 import { eventInputSchema } from "@/core/events/event-input-schema";
+import { eventWritesAllowed } from "@/data/db";
 import { listEvents } from "@/data/events";
 import { createSeedEvents } from "@/data/seed-events";
 
@@ -28,6 +29,10 @@ function getFieldErrors(error: ZodError): Record<string, string> {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (!eventWritesAllowed) {
+    return Response.json({ error: { message: "Event creation is unavailable." } }, { status: 503 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

@@ -14,7 +14,7 @@
 
 - Na `feat/event-form` prošlo 44 testů, lint a typecheck. V prohlížeči prošlo otevření formuláře přes plusko i napřímo, fokus na první chybu a kontrola rozložení hlášek při šířce 320 px. Celorepozitářový Prettier hlásí dvě beze změny ponechané položky v `.agents/skills`. Produkční build pro tuto část neproběhl.
 - Lokální HTTP kontrola na dočasné větvi Neon ověřila tři odpovědi `201` s různými body i následný GET, který každý záznam vrátil právě jednou a zachoval ukázky. Požadavky s nečitelným JSONem, neplatnou šířkou a neexistujícím či dvojznačným časem nic neuložily. Simulované selhání zápisu vrátilo `500` s veřejnou zprávou.
-- Kontrola komponenty se simulovaným POSTem ověřila blokování druhého odeslání, potvrzení po `201` a zachování polí i zpřístupnění tlačítka při `500` nebo výpadku sítě. Formulář po výpadku požadavek sám neopakuje.
+- Kontrola komponenty se simulovaným POSTem ověřila blokování druhého odeslání, potvrzení po `201` a zachování polí i zpřístupnění tlačítka při `500` nebo výpadku sítě. Formulář po výpadku požadavek sám neopakuje. Při `422` zobrazí serverové hlášky u příslušných polí a přesune fokus na první chybné pole.
 - Kontrola schématu ověřila UTC začátek, zadaný i výchozí konec a chyby u neexistujícího i dvojznačného času.
 - Kontrola schématu ověřila sestavení `location` i chybu u neplatné zeměpisné šířky.
 - Serverová kontrola ověřila stránku formuláře i POST v sedmi konfiguracích včetně lokálního vývoje, vývojového endpointu v nasazení a chybějící proměnné prostředí.
@@ -26,5 +26,5 @@
 
 ## Otevřené a další krok
 
-- Propojit serverové chyby `422` s poli a ověřit celý průchod formulářem v prohlížeči proti dočasné testovací databázi podle [Fáze 6](06-event-form.md#kroky).
+- Opravit validaci závislých časových polí. Po posunutí začátku za konec se chyba u konce objeví až při odeslání. Potom ověřit celý průchod formulářem v prohlížeči proti dočasné testovací databázi podle [Fáze 6](06-event-form.md#kroky).
 - PR #8 pokryl jen [první část Fáze 4](04-database-api.md#rozdělení-dodání). Před Fází 5 zbývá dokončit druhou část.

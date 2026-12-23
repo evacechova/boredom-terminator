@@ -5,6 +5,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { z } from "zod";
 import {
   eventInputSchema,
   type EventFormValues,
@@ -13,6 +14,9 @@ import {
 import { eventCategories } from "@/core/events/types";
 
 const scheduleFields = ["startDate", "startTime", "endDate", "endTime"] as const;
+const validationErrorResponse = z.object({
+  error: z.object({ fields: z.record(z.string(), z.string().min(1)) }),
+});
 
 export const EventForm = () => {
   const [edited, setEdited] = useState<keyof EventFormValues | null>(null);
@@ -21,12 +25,31 @@ export const EventForm = () => {
   const {
     register,
     handleSubmit,
+    getValues,
+    setError,
     trigger,
     formState: { errors, isSubmitting },
   } = useForm<EventFormValues, unknown, CreateEventInput>({
     resolver: zodResolver(eventInputSchema),
     reValidateMode: "onSubmit",
   });
+
+  const applyServerFieldErrors = async (response: Response): Promise<boolean> => {
+    const body: unknown = await response.json().catch(() => undefined);
+    const result = validationErrorResponse.safeParse(body);
+    if (!result.success) {
+      return false;
+    }
+
+    const { fields } = result.data.error;
+    const formFields = Object.keys(getValues()) as (keyof EventFormValues)[];
+    const invalidFields = formFields.filter((name) => Object.hasOwn(fields, name));
+    invalidFields.forEach((name, index) => {
+      setError(name, { type: "server", message: fields[name] }, { shouldFocus: index === 0 });
+    });
+
+    return invalidFields.length > 0;
+  };
 
   const submitEvent = async (data: CreateEventInput) => {
     setChecked(false);
@@ -40,6 +63,9 @@ export const EventForm = () => {
       });
       if (response.status === 201) {
         setChecked(true);
+        return;
+      }
+      if (response.status === 422 && (await applyServerFieldErrors(response))) {
         return;
       }
 

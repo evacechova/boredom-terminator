@@ -1,7 +1,7 @@
 import type { ZodError } from "zod";
 import { eventInputSchema } from "@/core/events/event-input-schema";
 import { eventWritesAllowed } from "@/data/db";
-import { listEvents } from "@/data/events";
+import { listEvents, createEvent } from "@/data/events";
 import { createSeedEvents } from "@/data/seed-events";
 
 export async function GET(): Promise<Response> {
@@ -44,5 +44,11 @@ export async function POST(request: Request): Promise<Response> {
     const fields = getFieldErrors(result.error);
     return Response.json({ error: { message: "Invalid event data.", fields } }, { status: 422 });
   }
-  return Response.json(result.data);
+
+  try {
+    const event = await createEvent(result.data);
+    return Response.json({ event }, { status: 201 });
+  } catch {
+    return Response.json({ error: { message: "Event could not be created." } }, { status: 500 });
+  }
 }

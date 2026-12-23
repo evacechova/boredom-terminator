@@ -73,7 +73,7 @@ const schedule = z
       return z.NEVER;
     }
 
-    return { ...fields, startsAt, endsAt };
+    return { ...fields, startsAt, endsAt, timeZone: defaultEventTimeZone };
   });
 
 const location = z

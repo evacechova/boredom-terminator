@@ -20,7 +20,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
         latitude: 50.064174,
         longitude: 14.41865,
       },
-      venueName: "Vyšehrad",
+      address: "Vyšehrad",
     },
     {
       id: "mock-2",
@@ -35,7 +35,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
         latitude: 50.0814917,
         longitude: 14.4266722,
       },
-      venueName: "Václavské náměstí",
+      address: "Václavské náměstí",
     },
     {
       id: "mock-3",
@@ -50,7 +50,7 @@ export function createSeedEvents(now: Date): MapEvent[] {
         latitude: 50.083236,
         longitude: 14.427107,
       },
-      venueName: "Punchy Cup",
+      address: "Punchy Cup",
     },
   ];
 }

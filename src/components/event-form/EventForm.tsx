@@ -171,7 +171,7 @@ export const EventForm = () => {
         <legend className="mb-1 font-semibold">Location in Prague</legend>
         {field("latitude", "Latitude", "number", true)}
         {field("longitude", "Longitude", "number", true)}
-        <div className="col-span-2">{field("venueName", "Venue")}</div>
+        <div className="col-span-2">{field("address", "Address")}</div>
       </fieldset>
       {field("description", "Description", "textarea")}
       {field("sourceUrl", "Source link", "url")}

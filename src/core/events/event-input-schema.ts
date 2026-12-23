@@ -96,7 +96,7 @@ const location = z
 const details = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(100, "Use at most 100 characters."),
   category: z.enum(eventCategories, "Choose a category."),
-  venueName: z.string().trim().max(120, "Use at most 120 characters.").optional(),
+  address: z.string().trim().max(120, "Use at most 120 characters.").optional(),
   description: z.string().max(500, "Use at most 500 characters.").optional(),
   sourceUrl: z
     .string()

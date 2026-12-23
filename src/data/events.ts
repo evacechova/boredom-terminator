@@ -10,7 +10,7 @@ type EventRow = {
   longitude: number;
   description: string | null;
   sourceUrl: string | null;
-  venueName: string | null;
+  address: string | null;
   startsAt: Date;
   endsAt: Date;
   timeZone: string;
@@ -35,7 +35,7 @@ function toMapEvent(row: EventRow): MapEvent {
     createdAt: row.createdAt.toISOString(),
     description: row.description ?? undefined,
     sourceUrl: row.sourceUrl ?? undefined,
-    venueName: row.venueName ?? undefined,
+    address: row.address ?? undefined,
   };
 }
 
@@ -43,7 +43,7 @@ export async function listEvents(): Promise<MapEvent[]> {
   const rows = (await sql`
     SELECT id, title, category, city, latitude, longitude, description,
       source_url AS "sourceUrl",
-      venue_name AS "venueName",
+      COALESCE(address, venue_name) AS address,
       starts_at AS "startsAt",
       ends_at AS "endsAt",
       time_zone AS "timeZone",
@@ -55,19 +55,20 @@ export async function listEvents(): Promise<MapEvent[]> {
 
 export async function createEvent(input: NewEvent): Promise<MapEvent> {
   const { city, latitude, longitude } = input.location;
+  const address = input.address || null;
   const [row] = (await sql`
     INSERT INTO events (
       title, category, city, latitude, longitude, starts_at, ends_at, time_zone,
-      description, source_url, venue_name
+      description, source_url, address, venue_name
     )
     VALUES (
       ${input.title}, ${input.category}, ${city}, ${latitude}, ${longitude},
       ${input.startsAt}, ${input.endsAt}, ${input.timeZone},
-      ${input.description || null}, ${input.sourceUrl || null}, ${input.venueName || null}
+      ${input.description || null}, ${input.sourceUrl || null}, ${address}, ${address}
     )
     RETURNING id, title, category, city, latitude, longitude, description,
       source_url AS "sourceUrl",
-      venue_name AS "venueName",
+      address,
       starts_at AS "startsAt",
       ends_at AS "endsAt",
       time_zone AS "timeZone",

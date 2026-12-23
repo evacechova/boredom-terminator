@@ -25,6 +25,6 @@ export type MapEvent = {
   timeZone: string;
   description?: string;
   sourceUrl?: string;
-  venueName?: string;
+  address?: string;
   createdAt: string;
 };

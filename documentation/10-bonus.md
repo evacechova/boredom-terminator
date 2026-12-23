@@ -25,6 +25,7 @@
 - **Důvěryhodnost a moderace:** potvrzení konání, výzva autorovi k potvrzení pokračování, odhalování duplicit, nahlašování a administrace. Reputace až s jasnou identitou; AI je případná pomoc, ne předpoklad.
 - **Bohatší komunita:** plný detail, komentáře, aktualizace, galerie minulých akcí, hledání doprovodu a sdílení hudebního vkusu. Závisí na identitě a moderaci; odměny a gamifikace vyžadují samostatné rozhodnutí.
 - **Draft formuláře:** automatické uložení rozpracovaného obsahu, obnovení a zahození; vyčištění po úspěšném vytvoření a chování při změně schématu.
+- **Výkon validace formuláře:** změřit odezvu při opuštění upraveného pole. Pokud se projeví opakovaný převod časů do UTC po změně nesouvisejících polí, zvážit časovou validaci v prohlížeči jen při změně časových polí a při odeslání. Zachovat včasnou zpětnou vazbu u časových polí a plnou serverovou validaci.
 - **Instalace a návrat uživatele:** PWA, push a offline posoudit samostatně podle přínosu a nároků na cache, oprávnění a synchronizaci.
 
 Nápad v tomto seznamu není příslib implementace ani pořadí. Dokončené či zamítnuté položky se odstraní; důvod zásadního rozhodnutí zůstane u příslušné specifikace nebo plánu, historii uchovává Git.

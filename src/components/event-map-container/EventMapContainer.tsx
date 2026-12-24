@@ -73,8 +73,7 @@ function useEventList(isMapPage: boolean) {
     };
   }, [isMapPage, retryCount]);
 
-  const events =
-    isMapPage && eventsResponse ? [...eventsResponse.events, ...eventsResponse.demoEvents] : [];
+  const events = eventsResponse ? [...eventsResponse.events, ...eventsResponse.demoEvents] : [];
   const isLoading = eventsResponse === null && loadError === null;
   const handleRetry = () => {
     setLoadError(null);

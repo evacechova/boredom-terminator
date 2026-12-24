@@ -5,7 +5,7 @@
 ## Rozpracováno
 
 - Formulář na `/events/new` po úspěšné validaci přes React Hook Form a Zod odešle JSON na POST. Během zápisu blokuje další odeslání, po `201` zobrazí potvrzení a při chybě zachová údaje. Adresa je volitelné pole `address`, souřadnice se zadávají ručně a pásmo je `Europe/Prague`.
-- `/` a `/events/new` sdílejí layout s jednou instancí Leafletu. Načítání událostí, markery, detail a plusko jsou aktivní na homepage. Formulář překryje mapu na mobilu a na desktopu je plovoucí nad mapou.
+- `/` a `/events/new` sdílejí layout s jednou instancí Leafletu. Načítání událostí, detail a plusko jsou aktivní na homepage. Po otevření formuláře zůstávají načtené markery na mapě. Formulář překryje mapu na mobilu a na desktopu je plovoucí nad mapou.
 - `POST /api/events` ukládá ověřenou událost s UTC časy, pásmem a polohou. Vrací `201` s `{ event }`, `400` pro nečitelný JSON, `422` s první chybou každého neplatného pole a `500` při selhání zápisu.
 - Nasazená aplikace na vývojovém endpointu Neonu skryje formulář a POST vrátí `503`. Stejné chování platí při chybějící konfiguraci guardu. Lokální vývoj je dál povolený.
 - `MapEvent` má povinné časové pásmo. Datová vrstva ho načítá i ukládá. Funkce `createEvent` vrací vložený záznam včetně ID a času vytvoření.
@@ -17,7 +17,7 @@
 - Lokální HTTP kontrola na dočasné větvi Neon ověřila tři odpovědi `201` s různými body i následný GET, který každý záznam vrátil právě jednou a zachoval ukázky. Požadavky s nečitelným JSONem, neplatnou šířkou a neexistujícím či dvojznačným časem nic neuložily. Simulované selhání zápisu vrátilo `500` s veřejnou zprávou.
 - Testy formuláře chrání chybu konce po opuštění začátku, zobrazení a fokus chyb `422` se zachováním polí, blokování souběžného odeslání a potvrzení po `201`. Při výpadku sítě ověřují zachování hodnot a žádný automatický retry. Samostatná kontrola komponenty ověřila i obecnou hlášku a zpřístupnění tlačítka při `500`.
 - Chromium při šířce 320 px ověřilo chybu konce po opuštění upraveného začátku. Na dočasné větvi Neon skutečný POST vrátil `422`, zachoval hodnoty a přesunul fokus na zeměpisnou šířku. Platný POST vrátil `201` a následný GET našel právě jeden uložený záznam. Přímé otevření formuláře nespustilo GET událostí.
-- Chromium s testovacími dlaždicemi a odpovědí GET ověřilo stejnou instanci Leafletu, posun i zoom při otevření a zavření formuláře a při Zpět a Vpřed. Na šířce 320 px formulář překryl mapu a fokus na mapu nepřešel. Na desktopu zůstal plovoucí panel a mapa viditelná. Přímý vstup na formulář nespustil GET událostí.
+- Chromium s testovacími odpověďmi ověřilo stejnou instanci Leafletu, posun i zoom při otevření a zavření formuláře a při Zpět a Vpřed. Na šířce 320 px formulář překryl mapu a fokus na mapu nepřešel. Na desktopu zůstaly po otevření formuláře viditelné markery uložených i demo událostí. Otevření formuláře přes plusko ani přímý odkaz nespustilo GET událostí.
 - Kontrola schématu ověřila UTC začátek, zadaný i výchozí konec a chyby u neexistujícího i dvojznačného času.
 - Kontrola schématu ověřila sestavení `location` i chybu u neplatné zeměpisné šířky.
 - Serverová kontrola ověřila stránku formuláře i POST v sedmi konfiguracích včetně lokálního vývoje, vývojového endpointu v nasazení a chybějící proměnné prostředí.

@@ -11,6 +11,7 @@ describe("filterEventsByTimeWindow", () => {
     startsAt: "2026-11-21T09:00:00Z",
     location: { city: "Praha", latitude: 50.0755, longitude: 14.4378 },
     createdAt: "2026-11-20T12:00:00Z",
+    timeZone: "Europe/Prague",
   };
 
   it("keeps an ongoing event but excludes one ending exactly at now", () => {

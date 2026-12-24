@@ -13,13 +13,14 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "random_play_dance",
       startsAt,
       endsAt: getDefaultEventEnd(startsAt),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",
         latitude: 50.064174,
         longitude: 14.41865,
       },
-      venueName: "Vyšehrad",
+      address: "Vyšehrad",
     },
     {
       id: "mock-2",
@@ -27,13 +28,14 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "cover_shoot",
       startsAt: new Date(now.getTime() + 7 * hourInMs).toISOString(),
       endsAt: new Date(now.getTime() + 10 * hourInMs).toISOString(),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",
         latitude: 50.0814917,
         longitude: 14.4266722,
       },
-      venueName: "Václavské náměstí",
+      address: "Václavské náměstí",
     },
     {
       id: "mock-3",
@@ -41,13 +43,14 @@ export function createSeedEvents(now: Date): MapEvent[] {
       category: "fan_event",
       startsAt: new Date(now.getTime() + 72 * hourInMs).toISOString(),
       endsAt: new Date(now.getTime() + 240 * hourInMs).toISOString(),
+      timeZone: "Europe/Prague",
       createdAt: now.toISOString(),
       location: {
         city: "Praha",
         latitude: 50.083236,
         longitude: 14.427107,
       },
-      venueName: "Punchy Cup",
+      address: "Punchy Cup",
     },
   ];
 }

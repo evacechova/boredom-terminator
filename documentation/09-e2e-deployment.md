@@ -10,7 +10,7 @@
 
 1. Přidat Playwright Chromium pro desktop a mobil. Testy používají oddělenou databázi s deterministickými daty; veřejné dlaždice nahradit lokálním stubem, vlastní REST API ponechat skutečné.
 2. Ověřit discovery: výchozí filtr, konkrétní datum a reset, marker, správný detail a zavření.
-3. Ověřit vytvoření: neplatný submit, oprava, poloha, POST, potvrzení a návrat na mapu. Reload i nový browser context načtou uloženou událost; panel se sám neobnoví a původní historie zůstane v databázi.
+3. Ověřit vytvoření: neplatný submit, oprava, POST, potvrzení a návrat na mapu. Reload i nový browser context načtou uloženou událost; panel se sám neobnoví a původní historie zůstane v databázi.
 4. Spustit unit/component testy, E2E, lint, formátování, typecheck a produkční build. Neduplikovat všechny chybové a DST případy do E2E.
 5. Doplnit README o instalaci, proměnné bez tajných hodnot, migrace, chování ukázek, testy a veřejnou URL. Zkontrolovat oddělení databází a atribuci mapy.
 6. Ověřit nasazení na určeném Vercel projektu. Veřejný smoke průchod kontroluje čtení, navigaci a dostupnost `/` a `/events/new`; automatické zápisové testy neběží proti produkčním datům.

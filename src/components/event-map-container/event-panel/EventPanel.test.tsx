@@ -8,6 +8,7 @@ describe("EventPanel", () => {
     title: "Test concert",
     category: "concert",
     createdAt: "2026-11-01T12:00:00Z",
+    timeZone: "Europe/Prague",
     location: {
       city: "Praha",
       latitude: 50.08,
@@ -16,24 +17,24 @@ describe("EventPanel", () => {
     startsAt: "2026-11-05T18:00:00Z",
   };
 
-  it("shows the venue, description and start time in Prague time", () => {
+  it("shows the address, description and start time in Prague time", () => {
     const event: MapEvent = {
       ...testEvent,
       startsAt: "2026-11-07T14:00:00Z",
-      venueName: "Letenské sady",
+      address: "Letenské sady",
       description: "An informal K-pop dance meetup.",
     };
 
     render(<EventPanel event={event} onClose={jest.fn()} />);
 
     expect(screen.getByText("Letenské sady")).toBeInTheDocument();
-    const venueLink = screen.getByRole("link", { name: "Navigate" });
-    expect(venueLink).toHaveAttribute(
+    const navigationLink = screen.getByRole("link", { name: "Navigate" });
+    expect(navigationLink).toHaveAttribute(
       "href",
       "https://www.google.com/maps/dir/?api=1&destination=50.08%2C14.42&dir_action=navigate",
     );
-    expect(venueLink).toHaveAttribute("target", "_blank");
-    expect(venueLink).toHaveAttribute("rel", "noopener noreferrer");
+    expect(navigationLink).toHaveAttribute("target", "_blank");
+    expect(navigationLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText("An informal K-pop dance meetup.")).toBeInTheDocument();
     const time = screen.getByText("7 Nov 2026, 15:00");
     expect(time.tagName).toBe("TIME");
@@ -43,7 +44,7 @@ describe("EventPanel", () => {
   it("keeps event details but hides invalid navigation", () => {
     const event: MapEvent = {
       ...testEvent,
-      venueName: "Letenské sady",
+      address: "Letenské sady",
       description: "An informal K-pop dance meetup.",
       location: { ...testEvent.location, latitude: NaN },
     };
@@ -59,7 +60,7 @@ describe("EventPanel", () => {
   it("updates the content and focuses the heading when the selected event changes", () => {
     const firstEvent: MapEvent = {
       ...testEvent,
-      venueName: "Letenské sady",
+      address: "Letenské sady",
       description: "An informal K-pop dance meetup.",
     };
     const nextEvent: MapEvent = {

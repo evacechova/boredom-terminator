@@ -44,9 +44,9 @@ export const EventPanel = ({ event, onClose }: EventPanelProps) => {
         {event.title}
       </h2>
       <time dateTime={event.startsAt}>{formatEventDate(event.startsAt)}</time>
-      {(mapsUrl || event.venueName) && (
+      {(mapsUrl || event.address) && (
         <p>
-          {event.venueName && <span className="mr-2">{event.venueName}</span>}
+          {event.address && <span className="mr-2">{event.address}</span>}
           {mapsUrl && (
             <a className="link" href={mapsUrl} target="_blank" rel="noopener noreferrer">
               Navigate

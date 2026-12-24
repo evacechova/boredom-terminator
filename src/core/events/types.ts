@@ -1,12 +1,15 @@
-export type EventCategory =
-  | "random_play_dance"
-  | "cover_shoot"
-  | "dance_class"
-  | "festival"
-  | "party"
-  | "fan_event"
-  | "concert"
-  | "store_event";
+export const eventCategories = [
+  "random_play_dance",
+  "cover_shoot",
+  "dance_class",
+  "festival",
+  "party",
+  "fan_event",
+  "concert",
+  "store_event",
+] as const;
+
+export type EventCategory = (typeof eventCategories)[number];
 
 export type MapEvent = {
   id: string;
@@ -19,8 +22,9 @@ export type MapEvent = {
   };
   startsAt: string;
   endsAt?: string;
+  timeZone: string;
   description?: string;
   sourceUrl?: string;
-  venueName?: string;
+  address?: string;
   createdAt: string;
 };

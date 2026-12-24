@@ -34,6 +34,7 @@ describe("filterEventsByDate", () => {
         startsAt: midnight,
         location: { city: "Praha", latitude: 50.0755, longitude: 14.4378 },
         createdAt: "2026-01-01T12:00:00Z",
+        timeZone: "Europe/Prague",
       };
       const overlappingEvent: MapEvent = {
         ...firstEvent,
